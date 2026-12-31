@@ -839,7 +839,7 @@ body {
 
     <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
       <button class="btn btn-pink btn-full" onclick="generateNewSession()" style="padding:14px;">✨ GENERATE ANOTHER</button>
-      <button class="btn btn-full" onclick="handleAiSaveClick()" style="padding:14px;color:var(--sky);border-color:var(--sky);">💾 SAVE THIS SESSION</button>
+      <button class="btn btn-full" id="aiSaveBtn" onclick="handleAiSaveClick()" style="padding:14px;color:var(--sky);border-color:var(--sky);">💾 SAVE THIS SESSION</button>
       <button class="btn btn-full" onclick="showUpsell('customise', currentAiMode)" style="padding:14px;color:var(--purple);border-color:var(--purple);">✏️ CUSTOMISE SESSION → PRO</button>
     </div>
   </div>
@@ -1031,7 +1031,7 @@ body {
       </button>
       <button id="tabRegisterBtn" onclick="switchAuthTab('register')"
         style="flex:1;padding:8px;border:none;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;cursor:pointer;background:transparent;color:var(--silver);">
-        REGISTER
+        NEW SUBSCRIBER
       </button>
     </div>
 
@@ -1050,25 +1050,35 @@ body {
         onkeydown="if(event.key==='Enter')submitLogin()">
       <button class="btn btn-pink btn-full" onclick="submitLogin()" id="loginBtn">SIGN IN →</button>
       <div style="text-align:center;margin-top:14px;">
-        <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--silver);letter-spacing:1px;">No account? </span>
-        <span onclick="switchAuthTab('register')" style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--pink);letter-spacing:1px;cursor:pointer;text-decoration:underline;">Register free</span>
+        <span onclick="forgotPassword()" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--sky);cursor:pointer;text-decoration:underline;">Forgot password?</span>
       </div>
+      <div style="text-align:center;margin-top:14px;">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--silver);letter-spacing:1px;">Just subscribed? </span>
+        <span onclick="switchAuthTab('register')" style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--pink);letter-spacing:1px;cursor:pointer;text-decoration:underline;">Set up your login</span>
+      </div>
+    </div>
+
+    <!-- NEW PASSWORD FORM (from a reset link) -->
+    <div id="newPasswordForm" style="display:none;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--silver);margin-bottom:6px;">CHOOSE A NEW PASSWORD</div>
+      <input type="password" id="newPassword" placeholder="At least 8 characters" autocomplete="new-password"
+        style="width:100%;background:var(--card2);border:1px solid var(--border2);color:var(--white);font-family:'Barlow',sans-serif;font-size:15px;padding:12px;border-radius:10px;margin-bottom:16px;outline:none;"
+        onkeydown="if(event.key==='Enter')submitNewPassword()">
+      <button class="btn btn-pink btn-full" onclick="submitNewPassword()">SAVE PASSWORD →</button>
     </div>
 
     <!-- REGISTER FORM -->
     <div id="registerForm" style="display:none;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:14px;color:var(--silver2);margin-bottom:14px;line-height:1.4;">Set up your login after you subscribe. Use the same email you paid with.</div>
       <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--silver);margin-bottom:6px;">EMAIL</div>
       <input type="email" id="regEmail" placeholder="your@email.com"
         style="width:100%;background:var(--card2);border:1px solid var(--border2);color:var(--white);font-family:'Barlow',sans-serif;font-size:15px;padding:12px;border-radius:10px;margin-bottom:12px;outline:none;">
       <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--silver);margin-bottom:6px;">PASSWORD</div>
       <input type="password" id="regPassword" placeholder="••••••••"
         style="width:100%;background:var(--card2);border:1px solid var(--border2);color:var(--white);font-family:'Barlow',sans-serif;font-size:15px;padding:12px;border-radius:10px;margin-bottom:12px;outline:none;">
-      <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--silver);margin-bottom:6px;">CLUB NAME <span style="color:var(--silver);font-weight:400;">(optional)</span></div>
-      <input type="text" id="regClub" placeholder="e.g. Runaway Bay Swim Club"
-        style="width:100%;background:var(--card2);border:1px solid var(--border2);color:var(--white);font-family:'Barlow',sans-serif;font-size:15px;padding:12px;border-radius:10px;margin-bottom:16px;outline:none;">
-      <button class="btn btn-pink btn-full" onclick="submitRegister()" id="registerBtn">CREATE ACCOUNT →</button>
+      <button class="btn btn-pink btn-full" onclick="submitRegister()" id="registerBtn">SET UP LOGIN →</button>
       <div style="text-align:center;margin-top:14px;">
-        <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--silver);letter-spacing:1px;">Already registered? </span>
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--silver);letter-spacing:1px;">Already have a login? </span>
         <span onclick="switchAuthTab('login')" style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--pink);letter-spacing:1px;cursor:pointer;text-decoration:underline;">Sign in</span>
       </div>
     </div>
@@ -1156,22 +1166,6 @@ body {
   </div>
 </div>
 
-<!-- EMAIL GATE MODAL -->
-<div class="modal-overlay" id="emailGateModal">
-  <div class="modal" style="margin-top:100px;">
-    <div style="text-align:center;margin-bottom:20px;">
-      <div style="font-size:32px;margin-bottom:8px;">✨</div>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;color:var(--white);">ALMOST THERE</div>
-      <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--silver);letter-spacing:1px;margin-top:4px;">Enter your email to generate your free session</div>
-    </div>
-    <input type="email" id="emailGateInput" placeholder="your@email.com"
-      style="width:100%;background:var(--card2);border:1px solid var(--border2);color:var(--white);font-family:'Barlow',sans-serif;font-size:15px;padding:12px;border-radius:8px;margin-bottom:6px;outline:none;">
-    <div id="emailGateError" style="display:none;color:#ff5555;font-size:11px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;margin-bottom:10px;"></div>
-    <button class="btn btn-pink btn-full" style="margin-top:8px;" onclick="submitEmailGate()" id="emailGateBtn">GENERATE MY SESSION →</button>
-    <div style="text-align:center;margin-top:10px;font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--silver);letter-spacing:1px;">No password needed. We'll never spam you.</div>
-  </div>
-</div>
-
 <!-- UPSELL MODAL -->
 <div class="modal-overlay" id="upsellModal">
   <div class="modal" style="margin-top:60px;">
@@ -1197,13 +1191,13 @@ let currentUser = null; // { email, tier, mode, club_name }
 let currentDisplayMode = 'junior'; // which mode's home screen is on display, tracked regardless of login state
 let currentRole = 'coach'; // kept for session card logic compatibility
 
-// Comped accounts (free Pro+ access)
-const COMPED_EMAILS = ['ed@runaway-bay.com', 'runawaybaySC@gmail.com'];
+// Plans, including comped accounts, are set in the database only.
 
 function switchAuthTab(tab) {
   const isLogin = tab === 'login';
   document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
   document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('newPasswordForm').style.display = 'none';
   document.getElementById('tabLoginBtn').style.background = isLogin ? 'linear-gradient(135deg,var(--purple),var(--pink))' : 'transparent';
   document.getElementById('tabLoginBtn').style.color = isLogin ? 'var(--white)' : 'var(--silver)';
   document.getElementById('tabRegisterBtn').style.background = isLogin ? 'transparent' : 'linear-gradient(135deg,var(--purple),var(--pink))';
@@ -1239,24 +1233,18 @@ async function submitLogin() {
   btn.textContent = 'SIGNING IN...';
   btn.disabled = true;
   clearAuthMessages();
-
   try {
-    const user = await sb.getUser(email);
-    if (!user) { showAuthError('No account found. Please register first.'); btn.textContent = 'SIGN IN →'; btn.disabled = false; return; }
-
-    // Simple password check via stored hash
-    const valid = await verifyPassword(password, user.password_hash);
-    if (!valid) { showAuthError('Incorrect password. Please try again.'); btn.textContent = 'SIGN IN →'; btn.disabled = false; return; }
-
-    // Check for comped access
-    let tier = user.tier;
-    if (COMPED_EMAILS.includes(email) && tier === 'free') tier = 'pro_plus';
-
-    currentUser = { email: user.email, tier, mode: user.mode, club_name: user.club_name };
-    closeModal('authModal');
-    onAuthSuccess();
+    const res = await auth.signIn(email, password);
+    if (res.error) {
+      showAuthError(res.code === 'email_not_confirmed'
+        ? 'Please confirm your email first. Check your inbox for our link.'
+        : 'Email or password not recognised. New subscriber? Set up your login first.');
+      return;
+    }
+    await finishSignIn();
   } catch(e) {
-    showAuthError('Something went wrong. Please try again.');
+    showAuthError('Could not connect. Please try again.');
+  } finally {
     btn.textContent = 'SIGN IN →';
     btn.disabled = false;
   }
@@ -1265,56 +1253,68 @@ async function submitLogin() {
 async function submitRegister() {
   const email = document.getElementById('regEmail').value.trim().toLowerCase();
   const password = document.getElementById('regPassword').value;
-  const club = document.getElementById('regClub').value.trim();
-
   if (!email || !password) { showAuthError('Please enter your email and password.'); return; }
-  if (password.length < 6) { showAuthError('Password must be at least 6 characters.'); return; }
+  if (password.length < 8) { showAuthError('Password must be at least 8 characters.'); return; }
 
   const btn = document.getElementById('registerBtn');
-  btn.textContent = 'CREATING...';
+  btn.textContent = 'SETTING UP...';
   btn.disabled = true;
   clearAuthMessages();
-
   try {
-    const existing = await sb.getUser(email);
-    if (existing) { showAuthError('An account with this email already exists. Please sign in.'); btn.textContent = 'CREATE ACCOUNT →'; btn.disabled = false; return; }
-
-    const hash = await hashPassword(password);
-    let tier = 'free';
-    if (COMPED_EMAILS.includes(email)) tier = 'pro_plus';
-
-    await sb.createUser(email, hash, club, tier);
-    showAuthSuccess('Account created! Signing you in...');
-
-    currentUser = { email, tier, mode: null, club_name: club || null };
-    setTimeout(() => {
-      closeModal('authModal');
-      onAuthSuccess();
-    }, 1000);
+    const res = await auth.signUp(email, password);
+    if (res.error) { showAuthError(res.message || 'Something went wrong. Please try again.'); return; }
+    if (res.signedIn) { await finishSignIn(); return; }
+    showAuthSuccess('Check your email and tap the link to finish. Already set up? Sign in instead.');
   } catch(e) {
-    showAuthError('Something went wrong. Please try again.');
-    btn.textContent = 'CREATE ACCOUNT →';
+    showAuthError('Could not connect. Please try again.');
+  } finally {
+    btn.textContent = 'SET UP LOGIN →';
     btn.disabled = false;
   }
 }
 
-// Simple password hashing using Web Crypto API
-async function hashPassword(password) {
-  const enc = new TextEncoder();
-  const salt = 'strokecraft_salt_v1';
-  const data = enc.encode(password + salt);
-  const hash = await crypto.subtle.digest('SHA-256', data);
-  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2,'0')).join('');
+async function forgotPassword() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  if (!email) { showAuthError('Type your email above, then tap Forgot password.'); return; }
+  clearAuthMessages();
+  try {
+    const res = await auth.sendReset(email);
+    if (res.error) { showAuthError(res.message || 'Could not send the email. Please try again.'); return; }
+    showAuthSuccess('If that email has a login, a reset link is on its way.');
+  } catch(e) { showAuthError('Could not connect. Please try again.'); }
 }
 
-async function verifyPassword(password, storedHash) {
-  const hash = await hashPassword(password);
-  return hash === storedHash;
+async function submitNewPassword() {
+  const password = document.getElementById('newPassword').value;
+  if (password.length < 8) { showAuthError('Password must be at least 8 characters.'); return; }
+  clearAuthMessages();
+  try {
+    const res = await auth.setPassword(password);
+    if (res.error) { showAuthError(res.message || 'That link has expired. Please request a new one.'); return; }
+    document.getElementById('newPassword').value = '';
+    await finishSignIn();
+  } catch(e) { showAuthError('Could not connect. Please try again.'); }
+}
+
+// Loads the plan for whoever is signed in. No paid plan means no way in.
+async function finishSignIn(quiet) {
+  const user = await sb.getUser();
+  if (!user || !user.tier || user.tier === 'free') {
+    auth.clear();
+    currentUser = null;
+    if (!quiet) {
+      openAuthModal('login');
+      showAuthError('No active subscription found for this email. Use the email you paid with. Just paid? Wait a minute and try again.');
+    }
+    return false;
+  }
+  currentUser = { email: user.email, tier: user.tier, mode: user.mode, club_name: user.club_name };
+  onAuthSuccess();
+  return true;
 }
 
 function onAuthSuccess() {
   const tier = currentUser.tier;
-  localStorage.setItem('sc_current_user_email', currentUser.email);
 
   // Set role indicator
   const ri = document.getElementById('roleIndicator');
@@ -1423,20 +1423,22 @@ function showUpsell(type, lockedMode) {
       ${cancelLink}`;
 
   } else if (type === 'save') {
+    const mode = lockedMode || 'junior';
+    const proLink = proLinkForMode(mode);
     icon.textContent = '💾';
     title.textContent = 'SAVE THIS SESSION';
-    subtitle.textContent = 'Create a free account to save and access sessions later';
+    subtitle.textContent = 'Saving sessions is part of Pro';
     features.innerHTML = `
-      <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--sky);margin-bottom:10px;">FREE ACCOUNT</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--pink);margin-bottom:10px;">UPGRADE TO PRO</div>
       <div style="font-size:13px;color:var(--silver2);line-height:2;">
-        ✓ Save AI-generated sessions<br>
-        ✓ Access from any device<br>
-        ✓ Free forever<br>
-        ✓ Upgrade anytime to build your own
+        ✓ Save this session and find it later<br>
+        ✓ Save unlimited sessions on any device<br>
+        ✓ Build your own sessions from the full library
       </div>`;
     options.innerHTML = `
-      <button onclick="closeModal('upsellModal');openAuthModal('register');" class="btn btn-full" style="background:linear-gradient(135deg,var(--purple),var(--pink));color:var(--white);border:none;padding:14px;margin-bottom:8px;">CREATE FREE ACCOUNT</button>
-      <button onclick="closeModal('upsellModal');openAuthModal();" class="btn btn-full" style="color:var(--sky);border-color:var(--sky);padding:14px;">SIGN IN</button>`;
+      <a href="${proLink.url}" target="_blank" class="btn btn-full" style="display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,var(--purple),var(--pink));color:var(--white);border:none;margin-bottom:8px;padding:14px;">UPGRADE TO ${proLink.name} — $5/mo</a>
+      <a href="https://buy.stripe.com/8x2aEY0rJeLXeLk29a0co01" target="_blank" class="btn btn-full" style="display:block;text-align:center;text-decoration:none;color:var(--purple);border-color:var(--purple);padding:14px;">PRO+ (Junior &amp; Masters) — $10/mo</a>
+      ${currentUser ? cancelLink : `<div style="text-align:center;margin-top:12px;"><a href="#" onclick="event.preventDefault();closeModal('upsellModal');openAuthModal();" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--sky);">Already subscribed? Sign in →</a></div>`}`;
 
   } else if (type === 'coaches') {
     icon.textContent = '👥';
@@ -1452,7 +1454,7 @@ function showUpsell(type, lockedMode) {
       </div>`;
     options.innerHTML = `
       <a href="https://buy.stripe.com/8x2aEY0rJeLXeLk29a0co01" target="_blank" class="btn btn-full" style="display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,var(--purple),var(--pink));color:var(--white);border:none;margin-bottom:8px;padding:14px;">UPGRADE TO PRO+ — $10/mo</a>
-      <a href="https://buy.stripe.com/9B614odev7jv6eOg000co02" target="_blank" class="btn btn-full" style="display:block;text-align:center;text-decoration:none;color:var(--sky);border-color:var(--sky);padding:14px;">PRO (Junior only) — $5/mo</a>
+      <a href="https://buy.stripe.com/bJebJ22zReLXcDcbJK0co04" target="_blank" class="btn btn-full" style="display:block;text-align:center;text-decoration:none;color:var(--sky);border-color:var(--sky);padding:14px;">PRO (Junior only) — $5/mo</a>
       ${cancelLink}`;
   }
 
@@ -1516,10 +1518,6 @@ function openAuthModal(tab) {
   document.getElementById('loginPassword').value = '';
   clearAuthMessages();
   switchAuthTab(tab || 'login');
-  const savedLeadEmail = localStorage.getItem('sc_lead_email');
-  if (savedLeadEmail) {
-    document.getElementById('regEmail').value = savedLeadEmail;
-  }
   document.getElementById('authModal').classList.add('active');
 }
 
@@ -1539,7 +1537,7 @@ function selectMode(mode) {
 function signOut() {
   currentUser = null;
   currentRole = 'coach';
-  localStorage.removeItem('sc_current_user_email');
+  auth.signOut();
   // Reset mode screen to guest state
   document.getElementById('modeUserBadge').style.display = 'none';
   document.getElementById('modeSignInLink').style.display = 'inline';
@@ -1557,51 +1555,81 @@ function signOut() {
 const SUPABASE_URL = 'https://mfrwmyjbuhjpnrrtheff.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_FnqZR1rVvGirH9H7YhsHTw_Xc5Hs1f_';
 
+// Sign-in is handled by Supabase Auth. Passwords never touch our own tables.
+const auth = {
+  KEY: 'sc_auth',
+  refreshing: null,
+  read() { try { return JSON.parse(localStorage.getItem(this.KEY)); } catch(e) { return null; } },
+  store(d) {
+    localStorage.setItem(this.KEY, JSON.stringify({
+      access_token: d.access_token,
+      refresh_token: d.refresh_token,
+      expires_at: Date.now() + (Number(d.expires_in) || 3600) * 1000
+    }));
+  },
+  clear() { localStorage.removeItem(this.KEY); },
+  async call(path, body, token, method) {
+    const headers = { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY };
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/${path}`, { method: method || 'POST', headers, body: JSON.stringify(body || {}) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) return { error: true, status: r.status, code: data.error_code || data.error, message: data.msg || data.error_description || '' };
+    return { data };
+  },
+  get returnTo() { return encodeURIComponent(window.location.origin + '/'); },
+  async signIn(email, password) {
+    const res = await this.call('token?grant_type=password', { email, password });
+    if (!res.error) this.store(res.data);
+    return res;
+  },
+  async signUp(email, password) {
+    const res = await this.call(`signup?redirect_to=${this.returnTo}`, { email, password });
+    if (!res.error && res.data.access_token) { this.store(res.data); res.signedIn = true; }
+    return res;
+  },
+  sendReset(email) { return this.call(`recover?redirect_to=${this.returnTo}`, { email }); },
+  async setPassword(password) { return this.call('user', { password }, await this.token(), 'PUT'); },
+  signOut() {
+    const s = this.read();
+    this.clear();
+    if (s) this.call('logout?scope=local', {}, s.access_token).catch(() => {});
+  },
+  // A valid access token, refreshed when it is about to expire
+  async token() {
+    const s = this.read();
+    if (!s) return null;
+    if (s.expires_at - Date.now() > 60000) return s.access_token;
+    if (!this.refreshing) {
+      this.refreshing = this.call('token?grant_type=refresh_token', { refresh_token: s.refresh_token })
+        .then(res => {
+          if (!res.error) { this.store(res.data); return res.data.access_token; }
+          if (res.status === 400 || res.status === 401) { this.clear(); return null; }
+          throw new Error('Could not refresh sign-in: ' + res.status);
+        })
+        .finally(() => { this.refreshing = null; });
+    }
+    return this.refreshing;
+  }
+};
+
 const sb = {
-  get headers() {
+  async headers() {
+    const token = await auth.token();
     return {
       'Content-Type': 'application/json',
       'apikey': SUPABASE_KEY,
-      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Authorization': `Bearer ${token || SUPABASE_KEY}`,
       'Prefer': 'return=representation'
     };
   },
 
-  async saveLead(email, mode) {
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/sc_leads`, {
-        method: 'POST',
-        headers: this.headers,
-        body: JSON.stringify({ email, mode })
-      });
-      if (!res.ok) {
-        const errText = await res.text();
-        console.error('saveLead failed:', res.status, errText);
-        return false;
-      }
-      console.log('saveLead succeeded');
-      return true;
-    } catch(e) { console.error('saveLead:', e); return false; }
-  },
-
-  async getUser(email) {
-    try {
-      const r = await fetch(`${SUPABASE_URL}/rest/v1/sc_users?email=eq.${encodeURIComponent(email)}&limit=1`, { headers: this.headers });
-      const data = await r.json();
-      return data[0] || null;
-    } catch(e) { console.error('getUser:', e); return null; }
-  },
-
-  async createUser(email, passwordHash, clubName, tier) {
-    try {
-      const r = await fetch(`${SUPABASE_URL}/rest/v1/sc_users`, {
-        method: 'POST',
-        headers: this.headers,
-        body: JSON.stringify({ email, password_hash: passwordHash, club_name: clubName || null, tier: tier || 'free' })
-      });
-      const data = await r.json();
-      return data[0] || null;
-    } catch(e) { console.error('createUser:', e); return null; }
+  // The database only ever returns the signed-in person's own row
+  async getUser() {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/sc_users?select=email,tier,mode,club_name&limit=1`, { headers: await this.headers() });
+    if (r.status === 401 || r.status === 403) return null;
+    if (!r.ok) throw new Error('Account lookup failed: ' + r.status);
+    const data = await r.json();
+    return data[0] || null;
   },
 
   async getSessions(mode, publishedOnly = false) {
@@ -1609,7 +1637,8 @@ const sb = {
       if (!currentUser) return [];
       let url = `${SUPABASE_URL}/rest/v1/sc_sessions?user_email=eq.${encodeURIComponent(currentUser.email)}&mode=eq.${encodeURIComponent(mode)}&order=session_data->>sessionDate.asc,created_at.desc`;
       if (publishedOnly) url += '&is_ai_generated=eq.false';
-      const r = await fetch(url, { headers: this.headers });
+      const r = await fetch(url, { headers: await this.headers() });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
       return await r.json();
     } catch(e) { console.error('getSessions:', e); return []; }
   },
@@ -1618,7 +1647,7 @@ const sb = {
     try {
       const r = await fetch(`${SUPABASE_URL}/rest/v1/sc_sessions`, {
         method: 'POST',
-        headers: this.headers,
+        headers: await this.headers(),
         body: JSON.stringify({
           user_email: currentUser.email,
           session_data: sessionData,
@@ -1626,6 +1655,7 @@ const sb = {
           is_ai_generated: isAiGenerated
         })
       });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
       const result = await r.json();
       return result[0] || null;
     } catch(e) { console.error('insertSession:', e); return null; }
@@ -1633,11 +1663,8 @@ const sb = {
 
   async deleteSession(id) {
     try {
-      await fetch(`${SUPABASE_URL}/rest/v1/sc_sessions?id=eq.${id}`, {
-        method: 'DELETE',
-        headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Prefer': 'return=minimal' }
-      });
-      return true;
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/sc_sessions?id=eq.${id}`, { method: 'DELETE', headers: await this.headers() });
+      return r.ok;
     } catch(e) { console.error('deleteSession:', e); return false; }
   }
 };
@@ -1841,43 +1868,11 @@ function selectPoolLength(len) {
 }
 
 function generateNewSession() {
-  // Email gate: capture an email once per browser before the first
-  // generate, then never ask again on this device.
-  if (!currentUser && !localStorage.getItem('sc_lead_email')) {
-    document.getElementById('emailGateInput').value = '';
-    document.getElementById('emailGateError').style.display = 'none';
-    document.getElementById('emailGateModal').classList.add('active');
-    return;
-  }
-  runGenerateSession();
-}
-
-function submitEmailGate() {
-  const input = document.getElementById('emailGateInput');
-  const email = input.value.trim().toLowerCase();
-  const errorEl = document.getElementById('emailGateError');
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  if (!emailPattern.test(email)) {
-    errorEl.textContent = 'Please enter a valid email address.';
-    errorEl.style.display = 'block';
-    return;
-  }
-
-  const btn = document.getElementById('emailGateBtn');
-  btn.textContent = 'SAVING...';
-  btn.disabled = true;
-
-  localStorage.setItem('sc_lead_email', email);
-  sb.saveLead(email, currentAiMode);
-
-  closeModal('emailGateModal');
-  btn.textContent = 'GENERATE MY SESSION →';
-  btn.disabled = false;
   runGenerateSession();
 }
 
 function runGenerateSession() {
+  document.getElementById('aiSaveBtn').textContent = canAccessMode(currentAiMode) ? '💾 SAVE THIS SESSION' : '💾 SAVE THIS SESSION → PRO';
   document.getElementById('aiGenerateLoading').style.display = 'block';
   document.getElementById('aiGenerateResult').style.display = 'none';
 
@@ -2556,8 +2551,9 @@ function renderPreview() {
 let calYear, calMonth, calSelectedDate;
 
 function handleAiSaveClick() {
-  if (!currentUser) { showUpsell('save'); return; }
-  if (!canAccessMode(currentAiSession ? currentAiSession.type : null)) { showUpsell('masters', currentAiSession ? currentAiSession.type : null); return; }
+  // Saving is a paid feature. There are no free accounts.
+  const aiType = currentAiSession ? currentAiSession.type : currentAiMode;
+  if (!canAccessMode(aiType)) { showUpsell('save', aiType); return; }
   openSaveModal();
   pendingSaveIsAi = true;
 }
@@ -2650,11 +2646,11 @@ async function confirmSaveSession() {
   target.savedAt = new Date().toISOString();
   target.sessionDate = dateVal;
 
-  const localSaved = loadFromStorage('sc_sessions') || [];
-  localSaved.unshift(JSON.parse(JSON.stringify(target)));
-  saveToStorage('sc_sessions', localSaved);
-
-  await sb.insertSession(target, pendingSaveIsAi);
+  const savedRow = await sb.insertSession(target, pendingSaveIsAi);
+  if (!savedRow) {
+    alert("That session didn't save. Check your connection and try again.");
+    return;
+  }
   pendingSaveIsAi = false;
   renderSavedSessions();
   showScreen('home');
@@ -2780,6 +2776,7 @@ function useAsTemplate(idx, isShared) {
     warmup: s.warmup !== undefined ? s.warmup : null,
     blocks: s.blocks || [],
     game: s.game || null,
+    type: s.type || currentDisplayMode,
     name: '',
     savedAt: null,
     sessionDate: null
@@ -2847,23 +2844,32 @@ const now = new Date();
 document.getElementById('headerDate').textContent =
   now.toLocaleDateString('en-AU', { day:'numeric', month:'short', year:'numeric' }).toUpperCase();
 
-// Restore a signed-in user on return visits. We only ever cache the email —
-// tier is always re-fetched fresh here so a cancelled/upgraded subscription
-// is reflected immediately rather than trusting a stale local copy.
+// Restore a signed-in user on return visits, and finish links sent by email.
+// The plan is always fetched fresh so a change in subscription shows up.
 (async function restoreSession() {
-  const savedEmail = localStorage.getItem('sc_current_user_email');
-  if (!savedEmail) return;
-
+  localStorage.removeItem('sc_current_user_email'); // from the old login
+  const link = new URLSearchParams(window.location.hash.slice(1));
+  if (link.has('access_token') || link.has('error_code')) {
+    history.replaceState(null, '', window.location.pathname);
+  }
   try {
-    const user = await sb.getUser(savedEmail);
-    if (!user) {
-      localStorage.removeItem('sc_current_user_email');
+    if (link.has('error_code')) {
+      openAuthModal('login');
+      showAuthError('That link has expired or was already used. Try signing in, or request a new one.');
       return;
     }
-    let tier = user.tier;
-    if (COMPED_EMAILS.includes(savedEmail) && tier === 'free') tier = 'pro_plus';
-    currentUser = { email: user.email, tier, mode: user.mode, club_name: user.club_name };
-    onAuthSuccess();
+    if (link.has('access_token')) {
+      auth.store(Object.fromEntries(link));
+      if (link.get('type') === 'recovery') {
+        openAuthModal('login');
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('newPasswordForm').style.display = 'block';
+        return;
+      }
+      await finishSignIn();
+      return;
+    }
+    if (auth.read()) await finishSignIn(true);
   } catch(e) {
     console.error('restoreSession:', e);
   }
