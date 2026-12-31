@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSA | StrokeCraft</title>
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="theme-color" content="#080810">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080810;--card:#14141f;--card2:#1c1c2b;--line:#34344c;--white:#f4f4fa;--soft:#b4b4cc;--amber:#ffb400;--orange:#ff7a1a;--sky:#40c4ff;--green:#66dd88;--red:#ff7070}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--black);color:var(--white);font:16px/1.45 'Barlow',sans-serif;min-height:100vh;padding-bottom:40px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--black);z-index:20}
+header b{font:28px/1 'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--amber)}
+header a{color:var(--soft);font-size:14px;text-decoration:none}
+#status{margin-left:auto;font-size:13px;color:var(--soft);text-align:right}
+#status.bad{color:var(--red)}
+main{max-width:760px;margin:0 auto;padding:18px 16px}
+main.wide{max-width:none}
+main.wide>.narrow{max-width:760px;margin:0 auto}
+h1{font:34px/1.05 'Bebas Neue',sans-serif;letter-spacing:1.5px;font-weight:400;margin-bottom:4px}
+h2{font-size:17px;margin:22px 0 10px}
+p.sub{color:var(--soft);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-weight:600}
+.btn.main{background:linear-gradient(135deg,var(--amber),var(--orange));border:0;color:#1a0e00;font-weight:700}
+.btn.done{background:#1d3b27;border-color:var(--green);color:var(--green)}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
+.btn.danger{color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>.grow{flex:1 1 150px}
+.link{background:none;border:0;color:var(--sky);padding:8px 0;font-size:15px}
+label{display:block;font-size:14px;color:var(--soft);margin-bottom:12px}
+label>input,label>select,label>textarea{display:block;margin-top:5px}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--white);min-height:46px;color-scheme:dark}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--amber);flex:none}
+label.check{display:flex;gap:10px;align-items:center;color:var(--white)}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--amber)}
+.err{color:var(--red);margin:10px 0}
+.weekgrid{display:grid;grid-template-columns:44px 1fr 1fr;gap:8px;align-items:center}
+.weekgrid select{padding:8px;font-size:14px}
+.weekgrid select.on{border-color:var(--amber)}
+.note{color:var(--soft);font-size:14px}
+.squad{width:100%;text-align:left;display:block}
+.squad strong{font-size:19px;display:block}
+.pill{display:inline-block;padding:3px 9px;border-radius:7px;font-size:13px;font-weight:700;color:#111;white-space:nowrap}
+.f-A1{background:#a9e5bb}.f-A2{background:#a8d4ff}.f-EN2{background:#ffd98a}.f-EN3{background:#ffb27d}.f-SP{background:#ff9d9d}
+.slot{display:flex;width:100%;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:8px}
+.slot .t{width:64px;flex:none}.slot .t b{display:block}.slot .t span,.slot .m>span{color:var(--soft);font-size:13px}
+.slot .m{flex:1;min-width:0}.slot .m b{display:block;margin-bottom:3px}
+.slot.isdone{border-color:var(--green)}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0}
+table.year{border-collapse:separate;border-spacing:0;color:#14141f;font-size:12.5px;font-weight:600;text-align:center}
+.year td,.year th{border-right:1px solid #9aa;border-bottom:1px solid #9aa;padding:3px;min-width:34px;height:28px;background:#fff}
+.year th{position:sticky;left:0;z-index:5;background:#e3eefb;min-width:92px;text-align:left;padding:4px 8px}
+.year .v{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;margin:auto;max-height:118px;overflow:hidden;text-overflow:ellipsis}
+.year tr.tall td{height:124px;vertical-align:bottom}
+.year td.wk{padding:0}.year td.wk button{width:100%;height:34px;border:0;background:none;color:#0b4a8f;text-decoration:underline;font-weight:700}
+.year td.now{background:#ffe9a8}.year td.test{background:#37474f!important;color:#fff}
+.year .bars td{height:110px;vertical-align:bottom;padding:0 2px}.year .bars div{border-radius:3px 3px 0 0}
+.year td.key{background:#7fb4ff}.year td.minor{background:#d3e6ff}
+.block h3{font-size:18px}.block .top{display:flex;gap:10px;justify-content:space-between;align-items:baseline}
+.kind{font-size:13px;color:var(--amber);font-weight:700}
+.set{margin:10px 0;font-size:18px}.set .hd{color:var(--soft);font-weight:700;font-size:14px;margin-top:8px}.set .rd{color:var(--amber);font-weight:700;margin-top:8px}.set .in{padding-left:12px;border-left:2px solid var(--line)}.set hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+dialog{margin:auto;width:min(560px,calc(100vw - 24px));max-height:86vh;overflow:auto;background:var(--card);color:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+.pick{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<header><b>SSA</b><a href="/">← StrokeCraft</a><span id="status" role="status"></span></header>
+<main id="app"><p class="sub">Loading your squads...</p></main>
+<dialog id="dlg"></dialog>
+<script>
+const SUPABASE_URL = 'https://mfrwmyjbuhjpnrrtheff.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_FnqZR1rVvGirH9H7YhsHTw_Xc5Hs1f_';
+
+// Sign-in is handled by Supabase Auth. Passwords never touch our own tables.
+const auth = {
+  KEY: 'sc_auth',
+  refreshing: null,
+  read() { try { return JSON.parse(localStorage.getItem(this.KEY)); } catch(e) { return null; } },
+  store(d) {
+    localStorage.setItem(this.KEY, JSON.stringify({
+      access_token: d.access_token,
+      refresh_token: d.refresh_token,
+      expires_at: Date.now() + (Number(d.expires_in) || 3600) * 1000
+    }));
+  },
+  clear() { localStorage.removeItem(this.KEY); },
+  async call(path, body, token, method) {
+    const headers = { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY };
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/${path}`, { method: method || 'POST', headers, body: JSON.stringify(body || {}) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) return { error: true, status: r.status, code: data.error_code || data.error, message: data.msg || data.error_description || '' };
+    return { data };
+  },
+  get returnTo() { return encodeURIComponent(window.location.origin + '/'); },
+  async signIn(email, password) {
+    const res = await this.call('token?grant_type=password', { email, password });
+    if (!res.error) this.store(res.data);
+    return res;
+  },
+  async signUp(email, password) {
+    const res = await this.call(`signup?redirect_to=${this.returnTo}`, { email, password });
+    if (!res.error && res.data.access_token) { this.store(res.data); res.signedIn = true; }
+    return res;
+  },
+  sendReset(email) { return this.call(`recover?redirect_to=${this.returnTo}`, { email }); },
+  async setPassword(password) { return this.call('user', { password }, await this.token(), 'PUT'); },
+  signOut() {
+    const s = this.read();
+    this.clear();
+    if (s) this.call('logout?scope=local', {}, s.access_token).catch(() => {});
+  },
+  // A valid access token, refreshed when it is about to expire
+  async token() {
+    const s = this.read();
+    if (!s) return null;
+    if (s.expires_at - Date.now() > 60000) return s.access_token;
+    if (!this.refreshing) {
+      this.refreshing = this.call('token?grant_type=refresh_token', { refresh_token: s.refresh_token })
+        .then(res => {
+          if (!res.error) { this.store(res.data); return res.data.access_token; }
+          if (res.status === 400 || res.status === 401) { this.clear(); return null; }
+          throw new Error('Could not refresh sign-in: ' + res.status);
+        })
+        .finally(() => { this.refreshing = null; });
+    }
+    return this.refreshing;
+  }
+};
+
+const LIBRARY = {
+  warmup: [
+    { name:'1000 SKIPS', volume:'1,000m', energy:'A1', scalable:true, notes:'100 each — Swim, Kick, IM, Pull, Sculling. Athlete paced.',
+      set:['## S-K-I-P-S (100 OF EACH)','100 SWIM','100 KICK','100 IM','100 PULL','100 SCULLING','--- Athlete paced — own time'] },
+    { name:'6x200 IM Progressive Warm Up', volume:'1,200m', energy:'A1', scalable:true, notes:'Progressive: swim, pull, kick mix, 25fast/25ez, IM drill, swim.',
+      set:['6x200 [','  #1 SWIM','  #2 PULL','  #3 50 FS KICK / 50 FLY KOB / 50 SLOB / 50 BK KICK','  #4 25 FAST / 25 EZ','  #5 IM DRILL','  #6 SWIM',']'] },
+    { name:'FS/Fly Drill AS Combo', volume:'1,000m', energy:'A1', scalable:true, notes:'500 FS/Fly Drill w fins + 500 AS (125 UW/125 Fly KOB/250 BK).',
+      set:['500 FS / FLY DRILL — w/ FINS','---','500 AS [','  125 UW','  125 FLY KOB','  250 BK',']'] },
+    { name:'1000 Reverse IM Fly as Drill', volume:'1,000m', energy:'A1', scalable:true, notes:'Continuous, own time. Reverse IM order. Fly as drill.',
+      set:['1000 REVERSE IM','## ORDER: FREE → BREAST → BACK → FLY','FLY = DRILL THROUGHOUT','Continuous — own time'] },
+    { name:'500 Swim + 500 Pull', volume:'1,000m', energy:'A1', scalable:true, notes:'500 continuous FS swim + 5x100 FS Pull @ 1:45. Freestyle.',
+      set:['500 FS SWIM — own time','---','5x100 FS PULL @ 1:45'] },
+    { name:'900 SPITBALLS', volume:'900m', energy:'A1', scalable:true, notes:'100 each — Swim, Pull, IM, Timed, Backstroke, Anything, Long Dog, Long Stroke, Sculling.',
+      set:['## S-P-I-T-B-A-L-L-S (100 OF EACH)','100 SWIM','100 PULL','100 IM','100 TIMED (HARD — CLOCK IT)','100 BACKSTROKE','100 ANYTHING','100 LONG DOG (FS DRILL)','100 LONG STROKE','100 SCULLING'] },
+    { name:'1000 SPUDS', volume:'1,000m', energy:'A1', scalable:true, notes:'200 each — Swim, Pull, UW Dolphin Kick, Descend by 25s, Sculling.',
+      set:['## S-P-U-D-S (200 OF EACH)','200 SWIM','200 PULL','200 UW DOLPHIN KICK','200 DESC BY 25s','200 SCULLING'] },
+    { name:'1000 SKUDS', volume:'1,000m', energy:'A1', scalable:true, notes:'200 each — Swim, Kick, UW Dolphin Kick, Descend by 25s, Sculling.',
+      set:['## S-K-U-D-S (200 OF EACH)','200 SWIM','200 KICK','200 UW DOLPHIN KICK','200 DESC BY 25s','200 SCULLING'] },
+    { name:'4x200 Freestyle Drill Combo', volume:'800m', energy:'A1', scalable:true, notes:'4x200 as 50 Swim/50 Drill (drill choice). SCM/LCM.',
+      set:['4x200 AS [','  50 SWIM','  50 DRILL (CHOICE)',']','--- Own pace'] },
+    { name:'300 Swim + Drill + Build', volume:'700m', energy:'A1', scalable:true, notes:'300 Swim + 4x50 Drill + 4x50 Build.',
+      set:['300 SWIM','---','4x50 DRILL','---','4x50 BUILD'] },
+    { name:'200 + Drills + Aerobic Pre-Set', volume:'1,200m', energy:'A1', scalable:true, notes:'200 Swim + 4x50 Form Drills + 4x50 Build + 12x50 Free @ :55.',
+      set:['200 SWIM','---','4x50 FORM DRILLS (FLY / BK / BR / FREE DPS)','---','4x50 BUILD','---','12x50 FREE @ :55'] },
+    { name:'300 Swim + Drill + Build + DPS', volume:'900m', energy:'A1', scalable:true, notes:'300 Swim + 4x50 Drill + 4x50 Build + 4x50 DPS.',
+      set:['300 SWIM','---','4x50 DRILL','---','4x50 BUILD','---','4x50 DPS'] },
+    { name:'500 SKIPS + 8x50 Pace', volume:'900m', energy:'A1', scalable:true, notes:'500 SKIPS + 8x50 Free @ :45 aerobic.',
+      set:['## S-K-I-P-S (100 OF EACH)','100 SWIM','100 KICK','100 IM','100 PULL','100 SCULLING','---','8x50 FREE @ :45'] },
+    { name:'3x200 Swim/Drill + 8x50 Pace', volume:'1,000m', energy:'A1', scalable:true, notes:'3x200 as 50 Swim/50 Drill (Catch-up, DPS, Fingernail Drag) + 8x50 Free @ :45.',
+      set:['3x200 AS [','  50 SWIM','  50 DRILL [','    #1 CATCH-UP','    #2 DPS','    #3 FINGERNAIL DRAG','  ]',']','---','8x50 FREE @ :45'] },
+    { name:'400 Swim + Build Fins + Pull', volume:'1,000m', energy:'A1', scalable:true, notes:'400 Swim + 6x50 Build w/ Fins + 200 Pull.',
+      set:['400 SWIM','---','6x50 BUILD — w/ FINS','---','200 PULL'] },
+    { name:'300 Swim + IM Drills + Build', volume:'700m', energy:'A1', scalable:true, notes:'300 Swim + 4x50 IM Drills + 4x50 Build.',
+      set:['300 SWIM','---','4x50 IM DRILLS','---','4x50 BUILD'] },
+    { name:'300 Swim + Drills + Build + Kick', volume:'700m', energy:'A1', scalable:true, notes:'300 Swim + 4x50 Drills + 4x50 Build + 100 Kick.',
+      set:['300 SWIM','---','4x50 DRILL','---','4x50 BUILD','---','100 KICK'] },
+    { name:'400 Swim + Drills + Build + Pull Snorkel', volume:'1,000m', energy:'A1', scalable:true, notes:'400 Swim + 4x50 Drills + 4x50 Build + 200 Pull w/ Snorkel.',
+      set:['400 SWIM','---','4x50 DRILL','---','4x50 BUILD','---','200 PULL + SNORKEL'] },
+    { name:'4x200 6-Kick/Catch-up/DPS/Sg Arm', volume:'800m', energy:'A1', scalable:true, notes:'4x200 as 50 swim/50 drill cycling 6-kick switch, Catch-up, DPS, Single Arm.',
+      set:['4x200 AS [','  50 SWIM','  50 DRILL [','    #1 6-KICK SWITCH','    #2 CATCH-UP','    #3 DPS','    #4 SINGLE ARM','  ]',']'] },
+    { name:'400 Swim + Form Drills + 6x100 Pre-Set', volume:'1,200m', energy:'A1', scalable:true, notes:'400 Swim + 4x50 Form Drills + 6x100 @ 2:00 as 25 Form/25Fr EZ.',
+      set:['400 SWIM','---','4x50 FORM DRILLS (FLY / BK / BR / FREE DPS)','---','6x100 @ 2:00 AS [','  25 FORM','  25 FREE EZ',']'] },
+    { name:'400 Swim + Form Drills + Build', volume:'800m', energy:'A1', scalable:true, notes:'400 Swim + 4x50 Form Drills + 4x50 as 25Fr/25Form w/ Fins.',
+      set:['400 SWIM','---','4x50 FORM DRILLS (FLY / BK / BR / FREE DPS)','---','4x50 AS 25 FREE / 25 FORM — w/ FINS'] },
+    { name:'1000 FS w Fins', volume:'1,000m', energy:'A1', scalable:true, notes:'1000 continuous freestyle with fins. Athlete paced.',
+      set:['1000 FS — w/ FINS','Continuous — own time'] },
+    { name:'300 Swim + 4x100 IM + 4x50 Drill', volume:'900m', energy:'A1', scalable:true, notes:'300 Swim + 4x100 IM swim + 4x50 Drill.',
+      set:['300 SWIM','---','4x100 IM','---','4x50 DRILL'] },
+    { name:'200 + 6x100 Delayed C-up + 3pt Touch + Sgl Arm', volume:'800m', energy:'A1', scalable:true, notes:'200 Free + 6x100 w/ Fins: 3x as 75 Delayed C-up/25 swim + 3x as 50 3pt Touch/50 Sgl Arm.',
+      set:['200 FREE','---','6x100 — w/ FINS [','  #1–3: 75 DELAYED CATCH-UP / 25 SWIM','  #4–6: 50 3PT TOUCH / 50 SINGLE ARM',']'] },
+    { name:'200 Swim + Form Drills + Build', volume:'600m', energy:'A1', scalable:true, notes:'200 Swim choice + 4x50 Form Drills (Fly,Bk,Br,Free DPS) + 4x50 Build.',
+      set:['200 SWIM (CHOICE)','---','4x50 FORM DRILLS (FLY / BK / BR / FREE DPS)','---','4x50 BUILD'] },
+    { name:'4x4x4', volume:'1,200m', energy:'A1', scalable:true, notes:'400 FS + FINZ, 4x100 IM @ 2:00, 8x50 @ :60 (Odds Drill / Evens DPS).',
+      set:['400 FS + FINZ','---','4x100 IM @ 2:00','---','8x50 @ :60 [','  ODDS: DRILL','  EVENS: DPS',']'] },
+  ],
+  main: [
+    { name:'Fly Progression Ladder', volume:'1,600m', energy:'A1/A2', scalable:true, notes:'8x100 progressive fly drill-to-swim. 2x through. Fins for juniors.',
+      set:['8x100 — 2x THROUGH [','  #1: FKOB (FLY KICK ON BACK)','  #2: 15m UW + 35m FLY DRILL','  #3: 35m FLY DRILL + 15m UW','  #4: 50 FLY + 50 FS','  #5: 50 FS + 50 FLY','  #6: 50 FLY + 50 FLY DRILL','  #7: 50 FLY DRILL + 50 FLY','  #8: FLY',']','--- Own pace. FINS for juniors.'] },
+    { name:'Broken 200 Descending Rest', volume:'2,000m', energy:'SP-1/SP-2', scalable:true, notes:'4x [Broken 200 as 4x50 + 300 recovery]. Send-offs: @60, @50, @10RI, @1:30.',
+      set:['4x [','  4x50 BROKEN 200','  300 FS/BK RECOVERY',']','---','## SEND-OFFS','RD 1: @ :60','RD 2: @ :50','RD 3: @ :10 R.I.','RD 4: @ 1:30'] },
+    { name:'200 Race Simulation', volume:'2,600m', energy:'SP-1/SP-2', scalable:false, notes:'LCM. OTB starts to mid pool + race finish simulation. 2x through.',
+      set:['## 2x THROUGH — LCM','---','## BLOCK 1','3x100 @ 2:00 [','  75 OTB → MID POOL (DESC 1–3)','  25 EZ',']','---','## BLOCK 2','4x100 @ 1:30','--- FINS + PADDLES @ 70% MHR','---','## BLOCK 3','3x50 @ 1:00 FREE','---','## BLOCK 4','1x75 PUSH → MID POOL','1x75 DEAD START MID POOL → WALL → 50 (RACE FINISH SIM)','---','## BLOCK 5','3x100 @ 1:30 EZ'] },
+    { name:'Descending Ladder + Pacing 100s', volume:'3,350m', energy:'EN-2/EN-3', scalable:true, notes:'3x400@6:00, 4x200@3:15, 5x150 EMHME @2:20, 6x100 no send-off 1sec faster each.',
+      set:['3x400 DESC 1–3 @ 6:00','---','4x200 DESC 1–4 @ 3:15','---','5x150 EMHME @ 2:20','## E=EZ M=MOD H=HARD M=MOD E=EZ','---','6x100 — NO SEND-OFF','## 1 SEC FASTER EACH REP'] },
+    { name:'Fierce Fly Set (FFS)', volume:'2,150m', energy:'SP-2/SP-3', scalable:true, fly:true, notes:'Progressive fly 50s with compressing send-offs. Fins for juniors.',
+      set:['## COLUMN 1','2x50 FLY FAST @ 1:05','1x50 EZ','2x50 FLY FAST @ 1:05','2x50 FLY FAST @ 1:00','1x50 EZ','2x50 FLY FAST @ 1:05','2x50 FLY FAST @ 1:00','2x50 FLY FAST @ :55','1x50 EZ','2x50 FLY FAST @ 1:05','2x50 FLY FAST @ 1:00','2x50 FLY FAST @ :55','2x50 FLY FAST @ :50','1x50 EZ','---','## COLUMN 2 (STRAIGHT ON)','2x50 FLY FAST @ 1:05','2x50 FLY FAST @ 1:00','2x50 FLY FAST @ :55','2x50 FLY FAST @ :50','2x50 FLY FAST @ :45','1x50 EZ','--- No fins. FINS optional for juniors.'] },
+    { name:'Build to Time Trial', volume:'2,100m', energy:'EN-2/SP-1', scalable:true, notes:'E-M-H blocks of 200/100/50 each followed by time trial effort. Culminates in dive 50 max.',
+      set:['3x200 E-M-H @ 3:15','150 EZ','1x200 FOR TIME','150 EZ','---','3x100 E-M-H @ 1:35','150 EZ','1x100 FOR TIME','150 EZ','---','3x50 E-M-H @ :50','150 EZ','1x50 DIVE MAX'] },
+    { name:'30x50 Race Pace Ladder', volume:'1,500m', energy:'EN-2/SP-1', scalable:true, notes:'12@:60 (ev 4th RP), 9@1:15 (ev 3rd RP), 6@1:30 (ev 2nd RP), 3@2:00 (all RP).',
+      set:['12x50 @ :60 — EV 4TH @ 100 RP','---','9x50 @ 1:15 — EV 3RD @ 100 RP','---','6x50 @ 1:30 — EV 2ND @ 100 RP','---','3x50 @ 2:00 — ALL @ 100 RP'] },
+    { name:'Aerobic Freestyle Ladder', volume:'2,400m', energy:'A2/EN-2', scalable:true, notes:'2x400@6:00, 4x200@3:00, 4x100@1:30. Constant effort. SCM/LCM.',
+      set:['2x400 FREE @ 6:00','---','4x200 FREE @ 3:00','---','4x100 FREE @ 1:30','--- Constant effort throughout'] },
+    { name:'3x Threshold IM Form Round', volume:'1,500m', energy:'EN-2', scalable:true, notes:'3x(4x100 Free@1:25 + 2x50 Form@:55). Rd1:Bk, Rd2:Br, Rd3:Fly.',
+      set:['3x [','  4x100 FREE @ 1:25','  2x50 FORM @ :55',']','---','## STROKE PER ROUND','RD 1 — 50s: BACKSTROKE','RD 2 — 50s: BREASTSTROKE','RD 3 — 50s: BUTTERFLY'] },
+    { name:'Aerobic to Sprint', volume:'1,650m', energy:'A2/EN-2→SP-1/SP-2', scalable:true, notes:'3x(2x150 Free@2:15+30sec) + 6x25 Dive Max + 4x50 Push Sprint@1:15 + 4x100 as 25sprint/25ez@2:00.',
+      set:['3x [','  2x150 FREE @ 2:15','  30 SEC REST',']','---','6x25 DIVE MAX (WALK-BACKS)','---','4x50 PUSH SPRINT @ 1:15','---','4x100 @ 2:00 AS [','  25 SPRINT / 25 EZ — x2',']'] },
+    { name:'3x Free + Form + Speed Block', volume:'1,800m', energy:'A2/EN-2/EN-3', scalable:true, notes:'3x(200 Free@3:30 + 4x50 Form w/Fins@1:00 + 4x50 Free Strong w/Fins@:50).',
+      set:['3x [','  200 FREE @ 3:30','  4x50 FORM + FINS @ 1:00','  4x50 FREE STRONG + FINS @ :50',']'] },
+    { name:'Norwegian 4x4 VO2 Max', volume:'~1,400m', energy:'EN-3/VO2', scalable:true, notes:'4x4 mins @ 9/10 RPE (target 325-350m per interval) + 3 min rest. Time-based.',
+      set:['4x [','  4 MINS @ 9/10 RPE','  TARGET: 325–350m PER INTERVAL','  3 MIN REST (EZ SWIM OK)',']','--- Time-based set'] },
+    { name:'2x Descending Ladder + Pull Mirror', volume:'2,500m', energy:'A2/EN-2', scalable:true, notes:'2x(2x200@3:00+2x150@2:15+2x100@1:30+2x50@1:15) + Pull mirror (single reps same distances).',
+      set:['2x [','  2x200 FREE @ 3:00','  2x150 FREE @ 2:15','  2x100 FREE @ 1:30','  2x50 FREE @ 1:15',']','---','## PULL MIRROR (SINGLE REPS)','1x200 FREE PULL @ 3:00','1x150 FREE PULL @ 2:15','1x100 FREE PULL @ 1:30','1x50 FREE PULL @ 1:15'] },
+    { name:'Descending 100s @ 200 Race Pace', volume:'1,800m', energy:'EN-2/EN-3', scalable:true, notes:'7x100@2:00, 6x100@1:45, 5x100@1:30. All at 200 race pace.',
+      set:['7x100 @ 2:00 — 200 RACE PACE','---','6x100 @ 1:45 — 200 RACE PACE','---','5x100 @ 1:30 — 200 RACE PACE'] },
+    { name:'4x4x100 Descending + Dive Sprint', volume:'2,000m', energy:'EN-2/EN-3→SP-1/SP-2', scalable:true, notes:'4 rounds of 4x100 Free descending + 4x25 Dive Max (HWUW) + 6x50 Push Sprint@1:15.',
+      set:['4x4x100 FREE DESC INTERVALS [','  RD 1: @ 1:45','  RD 2: @ 1:40','  RD 3: @ 1:35','  RD 4: @ 1:30',']','---','4x25 DIVE MAX (HALFWAY UW) — WALK-BACKS','---','6x50 PUSH SPRINT @ 1:15 AS [','  25 MAX / 25 EZ',']'] },
+    { name:'2x Form/Free Block', volume:'1,200m', energy:'A2/EN-2', scalable:true, notes:'2x(2x100 as 75Form/25Fr@2:00 + 4x50 Free Strong@:50 + 200 Free EZ).',
+      set:['2x [','  2x100 @ 2:00 AS [','    75 FORM / 25 FREE','  ]','  4x50 FREE STRONG @ :50','  200 FREE EZ',']'] },
+    { name:'4x Threshold IM Form Round', volume:'1,600m', energy:'EN-2', scalable:true, notes:'4x(3x100 Free@1:25 + 2x50 Form@1:10). Rd1:Bk, Rd2:Br, Rd3:Fly, Rd4:choice.',
+      set:['4x [','  3x100 FREE @ 1:25','  2x50 FORM @ 1:10',']','---','## STROKE PER ROUND','RD 1 — 50s: BACKSTROKE','RD 2 — 50s: BREASTSTROKE','RD 3 — 50s: BUTTERFLY','RD 4 — 50s: CHOICE'] },
+    { name:'3x Free + Form + P200 Block', volume:'1,500m', energy:'A2/EN-2', scalable:true, notes:'3x(200 Free@3:00 + 4x50 Form@1:10 + 100 Free P200). 1:30 rest between rounds.',
+      set:['3x [','  200 FREE @ 3:00','  4x50 FORM @ 1:10','  100 FREE P200','  1:30 REST',']'] },
+    { name:'Wave Descending Free + 100s', volume:'1,600m', energy:'A2/EN-2', scalable:true, notes:'400+4x100, 300+3x100, 200+2x100, 100+1x100 Free @ 1:30.',
+      set:['400 FREE','4x100 FREE @ 1:30','---','300 FREE','3x100 FREE @ 1:30','---','200 FREE','2x100 FREE @ 1:30','---','100 FREE','1x100 FREE @ 1:30'] },
+    { name:'8x100 Free + Dive Sprint + Dolphin', volume:'1,900m', energy:'A2→SP-1', scalable:true, notes:'8x100 Free@1:35 + 8x25 Dive Max walkbacks + 4x50 sprint/ez@1:30 + 8x50 Dolphin@1:10 + 6x50 Pull@1:00.',
+      set:['8x100 FREE @ 1:35 — FOCUS LONG STROKES','---','8x25 DIVE MAX (WALK-BACKS)','---','4x50 @ 1:30 AS [','  25 SPRINT / 25 EZ',']','---','8x50 DOLPHIN + FINS @ 1:10 — 15m UW','---','6x50 PULL @ 1:00'] },
+    { name:'4x Threshold IM Form Round v2', volume:'2,000m', energy:'EN-2', scalable:true, notes:'4x(2x100 Free@1:25 + 4x50 Form@1:10 + 100 EZ). Stroke choice per round.',
+      set:['4x [','  2x100 FREE @ 1:25','  4x50 FORM @ 1:10','  100 EZ',']','---','## STROKE PER ROUND','RD 1 — BACKSTROKE','RD 2 — BREASTSTROKE','RD 3 — BUTTERFLY','RD 4 — CHOICE'] },
+    { name:'3x300 Free + 4x100 Form + 8x50 Free/IM', volume:'2,300m', energy:'A2/EN-2', scalable:true, notes:'3x300 Free@4:45 + 4x100 Form@2:00 + 8x50 Free/IM@1:00. Separate blocks.',
+      set:['3x300 FREE @ 4:45','---','4x100 FORM @ 2:00','---','8x50 FREE/IM @ 1:00'] },
+    { name:'25 Dive Walkbacks + Short Sprints', volume:'800m', energy:'SP-1/SP-2', scalable:true, notes:'8x25 Dive Max walkbacks (HWUW) + 4x75 as 25sprint/50ez@2:00 + 6x50 Push Sprint@1:15.',
+      set:['8x25 DIVE MAX (HALFWAY UW) — WALK-BACKS','---','4x75 @ 2:00 AS [','  25 SPRINT / 50 EZ',']','---','6x50 PUSH SPRINT @ 1:15'] },
+    { name:'6x200 IM Drill/Swim Fins', volume:'1,200m', energy:'A1/Skills', scalable:true, notes:'6x200 IM Drill/Swim w/ Fins @ 4:00+.',
+      set:['6x200 IM DRILL/SWIM — w/ FINS @ 4:00+','## BY 50: 50 DRILL / 50 SWIM PER STROKE'] },
+    { name:'4x200 IM Drill/Swim + 4x200 Free Smooth DPS', volume:'1,600m', energy:'A1/A2', scalable:true, notes:'4x200 IM Drill/Swim w/Fins@4:00+ + 4x200 Free@3:30 smooth DPS.',
+      set:['4x200 IM DRILL/SWIM — w/ FINS @ 4:00+','## BY 50: 50 DRILL / 50 SWIM PER STROKE','---','4x200 FREE @ 3:30 — SMOOTH DPS'] },
+    { name:'4x400 IM Drill/Swim by 50 w Fins', volume:'1,600m', energy:'A1/Skills', scalable:true, notes:'4x400 IM Drill/Swim by 50 w/ Fins @ 7:00.',
+      set:['4x400 IM DRILL/SWIM — w/ FINS @ 7:00','## BY 50: 50 DRILL / 50 SWIM PER STROKE','## (x2 FULL IM PER 400)'] },
+    { name:'3x IM Fins + Free Aerobic + Sprint', volume:'1,100m', energy:'A2/EN-2→SP-1', scalable:true, notes:'3x(200 IM w/Fins@4:00 + 4x50 Free aerobic@:50) + 8x25 Dive/Push Max IMO@1:00 + 6x50 Free Sprint@1:30.',
+      set:['3x [','  200 IM + FINS @ 4:00','  4x50 FREE AEROBIC @ :50',']','---','8x25 DIVE/PUSH MAX IMO @ 1:00','---','6x50 FREE SPRINT @ 1:30'] },
+    { name:'Race Pace + Resisted Swim', volume:'950m', energy:'SP-1/SP-2', scalable:true, notes:'3x(4x50 Free@:50 + 2x50@200pace@1:20) form stroke rounds + 4x50@200pace@1:15 + 6x25 Free w/Chute@1:00.',
+      set:['3x [','  4x50 FREE @ :50','  2x50 @ 200 PACE @ 1:20',']','## INCLUDE FORM STROKE ROUND','---','4x50 @ 200 PACE @ 1:15','---','6x25 FREE + CHUTE @ 1:00'] },
+    { name:'5x200 Free Smooth Form Option', volume:'1,000m', energy:'A2', scalable:true, notes:'5x200 Free @ 3:15, optional 2x25 form inserts.',
+      set:['5x200 FREE @ 3:15','--- SMOOTH — OPT: INSERT 2x25 FORM PER 200'] },
+    { name:'8x50 Dive Descending Send-off', volume:'400m', energy:'SP-1', scalable:true, notes:'8x50 off blocks descending send-off: 2x@2:00, 2x@1:50, 2x@1:40, 2x@1:30.',
+      set:['8x50 OTB — DESC SEND-OFF [','  2x50 @ 2:00','  2x50 @ 1:50','  2x50 @ 1:40','  2x50 @ 1:30',']'] },
+    { name:'2x400 + 6x200 Free', volume:'2,000m', energy:'A2/EN-2', scalable:true, notes:'2x400 Free@6:00 + 6x200 Free@3:00.',
+      set:['2x400 FREE @ 6:00','---','6x200 FREE @ 3:00'] },
+    { name:'4x(2x100 Free + 4x50 Form + 100 EZ)', volume:'2,000m', energy:'EN-2', scalable:true, notes:'4x(2x100 Free@1:25 + 4x50 Form@:55 + 100 EZ). Stroke choice per round.',
+      set:['4x [','  2x100 FREE @ 1:25','  4x50 FORM @ :55','  100 EZ',']','---','## STROKE PER ROUND','RD 1 — BACKSTROKE','RD 2 — BREASTSTROKE','RD 3 — BUTTERFLY','RD 4 — CHOICE'] },
+    { name:'6x100 Free + Dive Sprint + Push Sprint', volume:'1,450m', energy:'A2→SP-1', scalable:true, notes:'6x100 Free@1:40 + 6x25 Dive Max walkbacks + 6x50 Push Sprint@1:25 15mUW + 4x100 sprint/ez@2:30.',
+      set:['6x100 FREE @ 1:40','---','6x25 DIVE MAX (WALK-BACKS)','---','6x50 PUSH SPRINT @ 1:25 — 15m UW','---','4x100 @ 2:30 AS [','  25 SPRINT / 25 EZ — x2',']'] },
+    { name:'4x Form + Free Strong + 200 Free', volume:'1,600m', energy:'A2/EN-2', scalable:true, notes:'4x(100 Form@2:00 + 2x50 Free Strong@:50 + 200 Free@3:10).',
+      set:['4x [','  100 FORM @ 2:00','  2x50 FREE STRONG @ :50','  200 FREE @ 3:10',']'] },
+    { name:'6x200 + 8x100 Free', volume:'2,000m', energy:'A2/EN-2', scalable:true, notes:'6x200 Free@3:00 + 8x100 Free@1:30.',
+      set:['6x200 FREE @ 3:00','---','8x100 FREE @ 1:30'] },
+    { name:'3x Dive/Push Threshold', volume:'750m', energy:'SP-1/SP-2', scalable:true, notes:'3x(1x50 Dive@:40 + 1x50 Push@:40 + 75 Easy + 1x75 Dive Max).',
+      set:['3x [','  1x50 DIVE @ :40','  1x50 PUSH @ :40','  75 EZ','  1x75 DIVE MAX',']'] },
+    { name:'4x200 Free + 4x100 Form + 8x50 Free/IM', volume:'2,000m', energy:'A2/EN-2', scalable:true, notes:'4x200 Free@3:30 + 4x100 Form@2:00 + 8x50 Free/IM@1:00. Separate blocks.',
+      set:['4x200 FREE @ 3:30','---','4x100 FORM @ 2:00','---','8x50 FREE / IM @ 1:00'] },
+    { name:'16x75 Descending Send-off', volume:'1,200m', energy:'EN-2/EN-3', scalable:true, notes:'16x75: 4@1:20, 4@1:15, 4@1:10, 4@1:05. Constant effort, must make cycle.',
+      set:['16x75 — CONSTANT EFFORT, MAKE THE CYCLE [','  4x75 @ 1:20','  4x75 @ 1:15','  4x75 @ 1:10','  4x75 @ 1:05',']'] },
+    { name:'8x25 Push Sprint Stroke + 6x50 Free Sprint', volume:'500m', energy:'SP-1/SP-2', scalable:true, notes:'8x25 Push Sprint stroke@1:00 (12.5m UW) + 6x50 Free Sprint@1:25 (15m UW).',
+      set:['8x25 PUSH SPRINT (STROKE) @ 1:00 — 12.5m UW','---','6x50 FREE SPRINT @ 1:25 — 15m UW'] },
+    { name:'3x(8x25 @ 100 Pace + 6x50 P200) + Form Round', volume:'1,500m', energy:'SP-1', scalable:true, notes:'3x(8x25@100 pace:35 + 6x50@P200). Include 1 form stroke round.',
+      set:['3x [','  8x25 @ 100 PACE @ :35','  6x50 @ P200',']','--- INCLUDE 1 FORM STROKE ROUND'] },
+    { name:'4x200 Free + 4x100 Form + 8x50 Free/IM v2', volume:'2,000m', energy:'A2/EN-2', scalable:true, notes:'4x200 Free@3:30 smooth DPS + 4x100 Form@2:00 + 8x50 Free/IM@1:00.',
+      set:['4x200 FREE @ 3:30 — SMOOTH DPS','---','4x100 FORM @ 2:00','---','8x50 FREE / IM @ 1:00'] },
+    { name:'Wave Descending Free + 100s v2', volume:'1,600m', energy:'A2/EN-2', scalable:true, notes:'400+4x100, 300+3x100, 200+2x100, 100+1x100 Free @ 1:30.',
+      set:['400 FREE','4x100 FREE @ 1:30','---','300 FREE','3x100 FREE @ 1:30','---','200 FREE','2x100 FREE @ 1:30','---','100 FREE','1x100 FREE @ 1:30'] },
+    { name:'FREE FALL FLY', volume:'~2,700m', energy:'EN-2', scalable:true, fly:true, notes:'3x through 4-section descending fly+free ladder. Sec 1: 100+100, Sec 2: 75+75, Sec 3: 50+50, Sec 4: 25+25.',
+      set:['3 ROUNDS [','  ## SECTION 1','  100 FLY','  100 FS','  ## SECTION 2','  75 FLY','  75 FS','  ## SECTION 3','  50 FLY','  50 FS','  ## SECTION 4','  25 FLY','  25 FS',']'] },
+  ],
+  filler: [
+    { name:'150 BRIMS', volume:'150m', energy:'Recovery', scalable:true, notes:'Breaststroke IM — 25 Fly/25 Br/25 Bk/25 Br/25 Fr/25 Br.',
+      set:['25 FLY','25 BREASTSTROKE','25 BACK','25 BREASTSTROKE','25 FREE','25 BREASTSTROKE'] },
+    { name:'150 FRIMS', volume:'150m', energy:'Recovery', scalable:true, notes:'Freestyle IM — 25 Fly/25 Fr/25 Bk/25 Fr/25 Br/25 Fr.',
+      set:['25 FLY','25 FREE','25 BACK','25 FREE','25 BREASTSTROKE','25 FREE'] },
+    { name:'150 FLIMS', volume:'150m', energy:'Recovery', scalable:true, notes:'Fly IM — 25 Bk/25 Fly/25 Br/25 Fly/25 Fr/25 Fly.',
+      set:['25 BACK','25 FLY','25 BREASTSTROKE','25 FLY','25 FREE','25 FLY'] },
+    { name:'150 BKIMS', volume:'150m', energy:'Recovery', scalable:true, notes:'Backstroke IM — 25 Fly/25 Bk/25 Br/25 Bk/25 Fr/25 Bk.',
+      set:['25 FLY','25 BACK','25 BREASTSTROKE','25 BACK','25 FREE','25 BACK'] },
+    { name:'20x25 IMO @ :30', volume:'500m', energy:'A1', scalable:true, notes:'20x25 in IM Order @ :30. 5 full rounds.',
+      set:['20x25 IM ORDER @ :30','## FLY → BACK → BREAST → FREE','## 5 FULL ROUNDS'] },
+    { name:'75 Kick/Drill/Swim', volume:'Variable', energy:'A1', scalable:true, notes:'Each 75 = 25 Kick/25 Drill/25 Swim. Multiples of 4 for IMO or any multiple for stroke.',
+      set:['x75 AS [','  25 KICK','  25 DRILL','  25 SWIM',']','## MULTIPLES OF 4 FOR IMO','## OR ANY MULTIPLE FOR STROKE'] },
+    { name:'8x50 Freestyle Pace', volume:'400m', energy:'A1', scalable:true, notes:'8x50 Freestyle @ :45.',
+      set:['8x50 FREE @ :45'] },
+    { name:'6x100 Kick Mix w Fins', volume:'600m', energy:'A1', scalable:true, notes:'6x100 Kick w/Fins @ 1:40. 2x Free/2x Fly/2x Back.',
+      set:['6x100 KICK + FINS @ 1:40 [','  2x FREE','  2x FLY','  2x BACK',']'] },
+    { name:'8x100 Pull Paddles + Band', volume:'800m', energy:'A1', scalable:true, notes:'8x100 Pull w/Paddles + Band @ 1:45.',
+      set:['8x100 PULL + PADS + BAND @ 1:45'] },
+    { name:'4x100 Free Pre-Set', volume:'400m', energy:'A1', scalable:true, notes:'4x100 Free @ 1:30.',
+      set:['4x100 FREE @ 1:30'] },
+    { name:'8x75 Kick Mix w Fins', volume:'600m', energy:'A1', scalable:true, notes:'Coach choice: w/Fins@1:20 OR No Fins@1:45. Mix Fr/Fly/Bk.',
+      set:['8x75 KICK — MIX FR / FLY / BK','## COACH CHOICE:','w/ FINS @ 1:20','OR NO FINS @ 1:45'] },
+    { name:'12x75 Kick Mix w Fins', volume:'900m', energy:'A1', scalable:true, notes:'Coach choice: w/Fins@1:20 OR No Fins@1:45. Mix Fr/Fly/Bk.',
+      set:['12x75 KICK — MIX FR / FLY / BK','## COACH CHOICE:','w/ FINS @ 1:20','OR NO FINS @ 1:45'] },
+    { name:'12x50 Kick Alt Fins', volume:'600m', energy:'A1', scalable:true, notes:'Alternating FS, Fly, Bk with fins.',
+      set:['12x50 KICK + FINS — ALT FR / FLY / BK'] },
+    { name:'12x50 Kick Fins UW Focus', volume:'600m', energy:'A1', scalable:true, notes:'12x50 Kick w/Fins @ :55. 10-12m UW off each wall.',
+      set:['12x50 KICK + FINS @ :55','## 10–12m UW OFF EACH WALL'] },
+    { name:'8x50 Dolphin Kick On Back w Fins', volume:'400m', energy:'A1', scalable:true, notes:'8x50 Dolphin Kick on Back w/Fins @ 1:00. 15m UW each 50.',
+      set:['8x50 DOLPHIN KICK ON BACK + FINS @ 1:00','## 15m UW EACH 50'] },
+    { name:'12x50 Free Aerobic Pre-Set', volume:'600m', energy:'A1', scalable:true, notes:'12x50 Free Aerobic @ :55.',
+      set:['12x50 FREE @ :55'] },
+    { name:'12x75 Kick Mix w Fins v2', volume:'900m', energy:'A1', scalable:true, notes:'12x75 Kick w/Fins@1:20 or No Fins@1:45. Mix Fr, Fly, Bk.',
+      set:['12x75 KICK — MIX FR / FLY / BK','## COACH CHOICE:','w/ FINS @ 1:20','OR NO FINS @ 1:45'] },
+    { name:'4x100 Pull Free/IM by 25', volume:'400m', energy:'A1', scalable:true, notes:'4x100 Pull Free/IM by 25, Paddles optional @ 1:40.',
+      set:['4x100 PULL @ 1:40 AS [','  25 FREE / 25 IM / 25 FREE / 25 IM',']','## PADS OPTIONAL'] },
+    { name:'12x50 Kick All Strokes', volume:'600m', energy:'A1', scalable:true, notes:'12x50 Kick @ :50. 3 each Fly, Bk, Fr w/Fins / Br no fins.',
+      set:['12x50 KICK @ :50 [','  3x FLY + FINS','  3x BACK + FINS','  3x FREE + FINS','  3x BREAST — NO FINS',']'] },
+    { name:'6x100 Free Pre-Set', volume:'600m', energy:'A1', scalable:true, notes:'6x100 Free @ 1:40 aerobic.',
+      set:['6x100 FREE @ 1:40'] },
+    { name:'8x50 Free Steady w Pads + Snorkel', volume:'400m', energy:'A1', scalable:true, notes:'8x50 Free @ :45 steady, paddles + snorkel, no fins.',
+      set:['8x50 FREE @ :45 — PADS + SNORKEL','## STEADY EFFORT — NO FINS'] },
+    { name:'4x75 Kick No Fins Aerobic', volume:'300m', energy:'A1', scalable:true, notes:'4x75 No Fins @ 1:45 (1:05/50 pace).',
+      set:['4x75 KICK — NO FINS @ 1:45','## TARGET: 1:05/50m PACE'] },
+    { name:'4x200 IM Easy Fins', volume:'800m', energy:'A1', scalable:true, notes:'4x200 IM easy rolling w/Fins @ 4:00 (1:05/50 pace).',
+      set:['4x200 IM EZ + FINS @ 4:00','## ROLLING EASY — 1:05/50m PACE'] },
+    { name:'12x50 Pull Pads Band', volume:'600m', energy:'A1', scalable:true, notes:'12x50 Pull, Paddles, Band @ :55.',
+      set:['12x50 PULL + PADS + BAND @ :55'] },
+    { name:'6x50 Dolphin Kick Fins 15m UW', volume:'300m', energy:'A1', scalable:true, notes:'6x50 Dolphin Kick w/Fins @ 1:10. 15m UW each rep.',
+      set:['6x50 DOLPHIN KICK + FINS @ 1:10','## 15m UW EACH REP'] },
+    { name:'8x50 Free Aerobic Pre-Set', volume:'400m', energy:'A1', scalable:true, notes:'8x50 Free @ :50 aerobic.',
+      set:['8x50 FREE @ :50'] },
+    { name:'6x50 Kick Fins 12.5-15m UW', volume:'300m', energy:'A1', scalable:true, notes:'6x50 Kick w/Fins @ 1:10. 12.5-15m UW each rep.',
+      set:['6x50 KICK + FINS @ 1:10','## 12.5–15m UW EACH REP'] },
+    { name:'8x75 No Fins Aerobic', volume:'600m', energy:'A1', scalable:true, notes:'8x75 No Fins @ 1:45 (1:05/50 pace target).',
+      set:['8x75 KICK — NO FINS @ 1:45','## TARGET: 1:05/50m PACE'] },
+    { name:'12x50 Kick Fins UW Focus v2', volume:'600m', energy:'A1', scalable:true, notes:'12x50 Kick w/Fins @ :55. 10-12m UW off each wall.',
+      set:['12x50 KICK + FINS @ :55','## 10–12m UW OFF EACH WALL'] },
+    { name:'8x50 Free Paddles + Band + Pull', volume:'400m', energy:'A1', scalable:true, notes:'8x50 Free Paddles, Band & Pull @ :50.',
+      set:['8x50 FREE PULL + PADS + BAND @ :50'] },
+    { name:'12x50 Kick Alt Fins v2', volume:'600m', energy:'A1', scalable:true, notes:'12x50 Kick alternating fins on/off (Fr/Bk/Br) @ :50-1:10.',
+      set:['12x50 KICK — ALT FINS ON/OFF @ :50–1:10','## FR / BK / BR MIX'] },
+    { name:'10x50 Free @ :45', volume:'500m', energy:'A1', scalable:true, notes:'10x50 Free @ :45.',
+      set:['10x50 FREE @ :45'] },
+    { name:'4x100 Fins + 8x75 No Fins', volume:'1,000m', energy:'A1', scalable:true, notes:'4x100 Kick w/Fins@2:00 + 8x75 No Fins@1:45.',
+      set:['4x100 KICK + FINS @ 2:00','---','8x75 KICK — NO FINS @ 1:45'] },
+    { name:'6x50 Bk Kick Progression', volume:'300m', energy:'A1', scalable:true, notes:'6x50 Backstroke Kick Progression — focus long strokes.',
+      set:['6x50 BACK KICK PROGRESSION','## FOCUS: LONG STROKES'] },
+    { name:'8x50 Kick No Fins UW', volume:'400m', energy:'A1', scalable:true, notes:'8x50 Kick No Fins @ 1:05. 10-12m UW each rep.',
+      set:['8x50 KICK — NO FINS @ 1:05','## 10–12m UW EACH REP'] },
+    { name:'10x25 Kick @ :35', volume:'250m', energy:'A1', scalable:true, notes:'10x25 Kick @ :35.',
+      set:['10x25 KICK @ :35'] },
+    { name:'250 Easy Form/Free by 25s + Fins', volume:'250m', energy:'A1', scalable:true, notes:'250 Easy alternating Form/Free by 25s w/Fins.',
+      set:['250 EZ — ALT FORM / FREE BY 25s + FINS'] },
+    { name:'6x100 Free Pull Paddles + Band', volume:'600m', energy:'A1', scalable:true, notes:'6x100 Free Pull Paddles + Band @ 1:30.',
+      set:['6x100 FREE PULL + PADS + BAND @ 1:30'] },
+    { name:'12x50 Kick Mix w Fins v3', volume:'600m', energy:'A1', scalable:true, notes:'12x50 Kick w/Fins@1:20 or No Fins@1:45. Mix Fr, Fly, Bk.',
+      set:['12x50 KICK — MIX FR / FLY / BK','## COACH CHOICE:','w/ FINS @ 1:20','OR NO FINS @ 1:45'] },
+    { name:'8x50 Dolphin Kick Fins 15m UW', volume:'400m', energy:'A1', scalable:true, notes:'8x50 Dolphin Kick w/Fins @ 1:10. 15m UW each rep.',
+      set:['8x50 DOLPHIN KICK + FINS @ 1:10','## 15m UW EACH REP'] },
+    { name:'4x100 Paddles Only', volume:'400m', energy:'A1', scalable:true, notes:'4x100 Paddles Only @ 1:40.',
+      set:['4x100 PADS ONLY @ 1:40'] },
+    { name:'10x50 Free @ :55', volume:'500m', energy:'A1', scalable:true, notes:'10x50 Free aerobic @ :55.',
+      set:['10x50 FREE @ :55'] },
+    { name:'8x50 Free + 2x25 Form @ :45', volume:'450m', energy:'A1', scalable:true, notes:'8x50 Free @ :45 + 2x25 Form @ :45.',
+      set:['8x50 FREE @ :45','---','2x25 FORM @ :45'] },
+    { name:'10x100 Pull @ 1:35', volume:'1,000m', energy:'A1', scalable:true, notes:'10x100 Pull @ 1:35.',
+      set:['10x100 PULL @ 1:35'] },
+    { name:'10x100 Pads @ 1:30', volume:'1,000m', energy:'A1', scalable:true, notes:'10x100 w/Paddles @ 1:30.',
+      set:['10x100 + PADS @ 1:30'] },
+    { name:'10x100 P200 Fins + Pads @ 2:00', volume:'1,000m', energy:'A1', scalable:true, notes:'10x100 P200 w/Fins + Paddles @ 2:00.',
+      set:['10x100 P200 + FINS + PADS @ 2:00'] },
+    { name:'8x100 Kick Fins IM Order', volume:'800m', energy:'A1', scalable:true, notes:'8x100 Kick w/Fins (IM order) @ 1:40.',
+      set:['8x100 KICK + FINS @ 1:40','## IM ORDER: FLY → BACK → BREAST → FREE','## 2x EACH STROKE'] },
+    { name:'4x100 Fins + 4x75 Fly/Bk/Fr', volume:'700m', energy:'A1', scalable:true, notes:'4x100 Kick w/Fins @ 1:45 + 4x75 Kick Fly/Bk/Fr.',
+      set:['4x100 KICK + FINS @ 1:45','---','4x75 KICK [','  FLY / BACK / FREE',']'] },
+    { name:'6x100 Free @ 1:20 + Fins', volume:'600m', energy:'A1', scalable:true, notes:'6x100 Free w/Fins @ 1:20.',
+      set:['6x100 FREE + FINS @ 1:20'] },
+    { name:'8x50 Free + 4x50 Form Pre-Set', volume:'600m', energy:'A1', scalable:true, notes:'8x50 Free @ :45 + 4x50 Form @ :45.',
+      set:['8x50 FREE @ :45','---','4x50 FORM @ :45'] },
+  ],
+  skills: [
+    { name:'100 Scull Progression', volume:'100m', energy:'Skills', scalable:true, notes:'12.5m Front Scull → Mid Scull to 5m → Overhead Scull to 25m. Repeat 4 times.',
+      set:['4x25 SCULL PROGRESSION [','  12.5m FRONT SCULL','  MID SCULL → 5m MARK','  OVERHEAD SCULL → 25m WALL',']','## REPEAT 4 TIMES = 100m'] },
+    { name:'3x200 IM Drill/Swim + 8x50 Scull/FNail', volume:'800m', energy:'Skills', scalable:true, notes:'3x200 IM Drill/Swim w/Fins @ 3:30 + 8x50 as 25 Scull/25 Fingernail Drag @ 1:00.',
+      set:['3x200 IM DRILL/SWIM + FINS @ 3:30','## BY 50: DRILL / SWIM PER STROKE','---','8x50 @ 1:00 AS [','  25 SCULL / 25 FINGERNAIL DRAG',']'] },
+  ]
+};
+
+
+// Week plan data — 52 weeks mapped to periodisation plan
+// Cycle 1: GC LC Prep (W1-9) | Cycle 2: Nat Age (W10-14) | Cycle 3: State SC (W15-31)
+// Cycle 4: State LC (W32-48) | Cycle 5: Rest (W49-52)
+
+// ===== PLANNING RULES =====
+const DAY = 86400000;
+const toMs = iso => Date.UTC(+iso.slice(0,4), +iso.slice(5,7) - 1, +iso.slice(8,10));
+const toIso = ms => new Date(ms).toISOString().slice(0,10);
+const addDays = (iso, n) => toIso(toMs(iso) + n * DAY);
+const mondayOf = iso => addDays(iso, -((new Date(toMs(iso)).getUTCDay() + 6) % 7));
+const fmtDate = (iso, o) => new Date(toMs(iso)).toLocaleDateString('en-AU', Object.assign({ day:'numeric', month:'short', timeZone:'UTC' }, o || {}));
+const todayIso = () => { const d = new Date(); return toIso(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); };
+
+const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const FOCUS = {
+  A1:  { name:'Recovery / skills',  weight:0.8, match:/A1|Skills/ },
+  A2:  { name:'Aerobic (Zone 2)',   weight:1.1, match:/^A2/ },
+  EN2: { name:'Threshold',          weight:1.1, match:/^EN-2/ },
+  EN3: { name:'VO2 max',            weight:0.95, match:/EN-3/ },
+  SP:  { name:'Speed / race pace',  weight:0.8, match:/^SP-|→SP-/ }
+};
+const PHASES = { gen:'Gen Prep', spec:'Spec Prep', taper:'Taper', meet:'Meet', rest:'Active Rest' };
+const LEVELS = {
+  national: { name:'National', peak:35, low:12, swims:10, week:{ '0AM':'A2','0PM':'EN2','1AM':'A2','1PM':'SP','2AM':'A1','2PM':'EN2','3AM':'A2','3PM':'EN3','4AM':'SP','4PM':'A1','5AM':'A2' } },
+  state:    { name:'State', peak:20, low:8, swims:6, week:{ '0PM':'A2','1PM':'EN2','2PM':'A1','3PM':'EN3','4PM':'SP','5AM':'A2' } },
+  sprint:   { name:'Sprint', peak:15, low:7, swims:5, week:{ '0AM':'SP','1AM':'SP','1PM':'A2','2PM':'A2','3AM':'SP','3PM':'A2','4AM':'SP','5AM':'SP' } },
+  dev:      { name:'Development', peak:10, low:4, swims:4, week:{ '0PM':'A2','2PM':'A1','3PM':'EN2','5AM':'SP' } }
+};
+const lerp = (a, b, t) => a + (b - a) * t;
+const half = n => Math.round(n * 2) / 2;
+
+function generatePlan(sq) {
+  const start = mondayOf(sq.start);
+  const count = Math.max(1, Math.min(60, Math.floor((toMs(sq.end) - toMs(start)) / (7 * DAY)) + 1));
+  const idx = iso => Math.floor((toMs(iso) - toMs(start)) / (7 * DAY));
+  const weeks = Array.from({ length: count }, (_, i) => ({ i, n: i + 1, start: addDays(start, i * 7), meets: [], cycle: 0, phase: 'gen', focus: '', test: false, f: 0.8 }));
+  const meets = (sq.meets || []).filter(m => m.name && m.start)
+    .map(m => { const end = m.end && m.end >= m.start ? m.end : m.start; return Object.assign({}, m, { end, a: idx(m.start), b: idx(end) }); })
+    .filter(m => m.b >= 0 && m.a < count).sort((x, y) => x.start < y.start ? -1 : 1);
+  meets.forEach(m => { for (let k = Math.max(0, m.a); k <= Math.min(count - 1, m.b); k++) weeks[k].meets.push(m); });
+
+  const key = meets.filter(m => m.taper !== 'none');
+  const cycles = [];
+  let prevEnd = -1, prev = null;
+  const fillBuild = (from, to, c, fresh) => {
+    const len = to - from + 1;
+    if (len <= 0) return;
+    const spec = len <= 3 ? len : Math.min(5, Math.ceil(len * 0.4)), gen = len - spec;
+    for (let k = 0; k < len; k++) {
+      const w = weeks[from + k]; w.cycle = c;
+      if (k < gen) {
+        const t = gen === 1 ? 0.4 : k / (gen - 1);
+        w.phase = 'gen'; w.focus = 'Aerobic Base';
+        w.f = t <= 0.7 ? lerp(fresh ? 0.6 : 0.75, 1, t / 0.7) : lerp(1, 0.94, (t - 0.7) / 0.3);
+        w.mix = [lerp(75, 65, t), lerp(15, 25, t)];
+        w.test = gen >= 7 && k === 3;
+      } else {
+        const t = spec === 1 ? 0.5 : (k - gen) / (spec - 1);
+        w.phase = 'spec'; w.focus = 'Race Prep';
+        w.f = lerp(0.88, 0.72, t); w.mix = [lerp(57, 50, t), lerp(28, 30, t)];
+        w.test = spec >= 2 && k === gen;
+      }
+    }
+  };
+  const fillRest = (from, len, c) => { for (let k = 0; k < len; k++) Object.assign(weeks[from + k], { cycle: c, phase: 'rest', focus: 'Active Rest', low: k === 0 ? 1 : 1.25, mix: [70, 20] }); };
+
+  key.forEach(m => {
+    // A long meet that starts on a weekend leaves that week for the taper
+    const late = m.b > m.a && (toMs(m.start) - toMs(weeks[0].start)) / DAY % 7 >= 5 ? 1 : 0;
+    const b = Math.min(count - 1, m.b), a = Math.min(Math.max(0, m.a + late), b);
+    if (a <= prevEnd) { // shares a week with the previous key meet
+      for (let k = prevEnd + 1; k <= b; k++) Object.assign(weeks[k], { cycle: cycles.length - 1, phase: 'meet', focus: m.name, f: 0.38, mix: [40, 40], tb: 0 });
+      prevEnd = Math.max(prevEnd, b); prev = m; return;
+    }
+    const c = cycles.push(m.name) - 1;
+    const len = m.taper === 'full' ? 3 : 1;
+    const t0 = Math.max(prevEnd + 1, a - len + 1);
+    const gap = t0 - prevEnd - 1;
+    const rest = !prev ? 0 : gap >= 6 ? (prev.taper === 'full' ? 2 : 1) : gap >= 2 ? 1 : 0;
+    fillRest(prevEnd + 1, rest, c);
+    fillBuild(prevEnd + 1 + rest, t0 - 1, c, rest > 0);
+    for (let k = t0; k <= b; k++) {
+      const togo = a - k;
+      Object.assign(weeks[k], {
+        cycle: c, phase: togo > 0 ? 'taper' : 'meet', focus: togo > 0 ? 'Taper' : m.name, tb: Math.max(0, togo), split: !!m.split,
+        f: togo >= 2 ? 0.65 : togo === 1 ? 0.53 : togo === 0 ? (m.taper === 'full' ? 0.42 : 0.62) : 0.35,
+        mix: togo >= 2 ? [45, 35] : [40, 40]
+      });
+    }
+    prevEnd = b; prev = m;
+  });
+  if (prevEnd < count - 1) {
+    const left = count - 1 - prevEnd;
+    if (!prev) { cycles.push('Base season'); fillBuild(0, count - 1, 0); }
+    else {
+      const r = left <= 4 ? left : 2;
+      const c = cycles.push(left <= 4 ? 'Rest' : 'Next season base') - 1;
+      fillRest(prevEnd + 1, r, c);
+      for (let k = prevEnd + 1 + r; k < count; k++) {
+        const t = (k - prevEnd - 1 - r) / Math.max(1, left - r - 1);
+        Object.assign(weeks[k], { cycle: c, phase: 'gen', focus: 'Aerobic Base', f: lerp(0.65, 0.95, t), mix: [lerp(76, 70, t), lerp(14, 19, t)] });
+      }
+    }
+  }
+  const peak = +sq.peak || 20, low = +sq.low || peak * 0.35;
+  weeks.forEach(w => {
+    w.vol = w.phase === 'rest' ? half(low * (w.low || 1)) : half(peak * w.f * (w.test ? 0.92 : 1));
+    if (w.phase === 'taper' || w.phase === 'meet') w.vol = Math.max(w.vol, half(low * 0.8));
+    if (w.test) w.focus = 'TEST';
+    let aero = Math.round(w.mix ? w.mix[0] : 70), rp = Math.round(w.mix ? w.mix[1] : 20);
+    if (sq.level === 'sprint') aero -= 15;
+    w.aero = aero; w.rp = rp;
+    w.volB = half(peak * 0.78);
+    const o = (sq.edits || {})[w.start];
+    if (o) { Object.assign(w, o); w.edited = true; }
+    w.speed = 100 - w.aero - w.rp;
+  });
+  return { weeks, cycles, meets, start };
+}
+
+// Sessions on offer in one week. Track B is the group not going to the meet.
+function weekSessions(sq, w, track) {
+  const offered = [];
+  for (let d = 0; d < 7; d++) for (const s of ['AM','PM']) { const f = (sq.week || {})[d + s]; if (f) offered.push({ d, s, base: f }); }
+  if (!offered.length) return { list: [], swims: 0 };
+  const phase = track === 'B' ? 'spec' : w.phase;
+  let swims = Math.max(1, Math.min(offered.length, +sq.swims || offered.length));
+  if (phase === 'rest') swims = Math.max(1, Math.ceil(swims * 0.6));
+  if (phase === 'taper') swims = Math.max(Math.min(2, swims), swims - 1);
+  if (phase === 'meet') swims = Math.max(Math.min(2, swims), swims - 2);
+  const vol = (track === 'B' ? w.volB : w.vol) * 1000;
+  offered.forEach(o => {
+    o.focus = o.base;
+    if (phase === 'rest') o.focus = o.base === 'A2' || o.base === 'EN2' ? 'A2' : 'A1';
+    if (phase === 'taper' || phase === 'meet') o.focus = ({ EN3:'SP', EN2:'A2' })[o.base] || o.base;
+    o.date = addDays(w.start, o.d);
+    o.meet = track !== 'B' && w.meets.find(m => o.date >= m.start && o.date <= m.end) || null;
+    o.key = [w.start, o.d + o.s, track || 'A'].join('|');
+  });
+  const avg = offered.reduce((t, o) => t + FOCUS[o.focus].weight, 0) / offered.length;
+  offered.forEach(o => { o.target = Math.max(400, Math.round(vol / swims * FOCUS[o.focus].weight / avg / 100) * 100); });
+  return { list: offered, swims };
+}
+
+const volOf = b => { const m = String(b.volume || '').replace(/,/g, '').match(/\d+/); return m ? +m[0] : 0; };
+function rng(seed) { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
+const copyBlock = (b, type) => ({ type, name: b.name, volume: volOf(b), energy: b.energy, notes: b.notes || '', set: (b.set || []).slice() });
+
+// Same squad, week and slot always gives the same session until it is edited
+function buildSession(focus, target, seed) {
+  const r = rng(seed), near = (list, goal, n) => { const s = list.map(b => ({ b, d: Math.abs(volOf(b) - goal) + r() * 150 })).sort((x, y) => x.d - y.d).slice(0, n); return s[Math.floor(r() * s.length)].b; };
+  const wu = near(LIBRARY.warmup, Math.min(1000, target * 0.3), 6);
+  let pool = LIBRARY.main.filter(b => FOCUS[focus].match.test(b.energy));
+  if (focus === 'A1') pool = pool.concat(LIBRARY.skills, LIBRARY.filler.filter(b => volOf(b) >= 400));
+  const main = near(pool, Math.max(400, target - volOf(wu) - 500), 4);
+  const blocks = [copyBlock(wu, 'warmup'), copyBlock(main, 'main')];
+  let total = volOf(wu) + volOf(main); const used = new Set([main.name]);
+  for (let k = 0; k < 3 && target - total >= 250; k++) {
+    const left = target - total;
+    const opts = LIBRARY.filler.filter(b => volOf(b) && volOf(b) <= left + 150 && !used.has(b.name));
+    if (!opts.length) break;
+    const f = near(opts, Math.min(left, 800), 4); used.add(f.name);
+    blocks.push(copyBlock(f, 'filler')); total += volOf(f);
+  }
+  return blocks;
+}
+
+// ===== DATA =====
+const store = {
+  email: '', squads: [], dirty: new Set(), gone: new Set(), timer: null, busy: false,
+  key() { return 'sc_ssa_' + this.email; },
+  cache() { try { localStorage.setItem(this.key(), JSON.stringify({ squads: this.squads, dirty: [...this.dirty], gone: [...this.gone] })); } catch (e) {} },
+  async api(path, method, body, prefer) {
+    const token = await auth.token();
+    if (!token) throw new Error('Signed out');
+    const headers = { 'Content-Type':'application/json', apikey: SUPABASE_KEY, Authorization: 'Bearer ' + token };
+    if (prefer) headers.Prefer = prefer;
+    const r = await fetch(SUPABASE_URL + '/rest/v1/' + path, { method: method || 'GET', headers, body: body ? JSON.stringify(body) : undefined });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.status === 204 || method === 'POST' ? null : r.json();
+  },
+  async load() {
+    let local = null; try { local = JSON.parse(localStorage.getItem(this.key())); } catch (e) {}
+    try {
+      const rows = await this.api('sc_ssa_squads?select=id,name,data&order=updated_at.desc');
+      const keep = local ? local.squads.filter(s => local.dirty.includes(s.id)) : [];
+      this.gone = new Set(local ? local.gone || [] : []);
+      this.squads = keep.concat(rows.map(r => Object.assign({}, r.data, { id: r.id, name: r.name })).filter(s => !keep.some(k => k.id === s.id) && !this.gone.has(s.id)));
+      keep.forEach(s => this.dirty.add(s.id));
+      this.cache();
+      if (keep.length || this.gone.size) this.push();
+    } catch (e) {
+      if (!local) throw e;
+      this.squads = local.squads; this.dirty = new Set(local.dirty); this.gone = new Set(local.gone || []);
+      say('Offline. Showing the copy on this device.', true);
+    }
+  },
+  changed(sq) { this.dirty.add(sq.id); this.cache(); say('Saving...'); clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), 700); },
+  remove(sq) { this.squads = this.squads.filter(s => s !== sq); this.dirty.delete(sq.id); this.gone.add(sq.id); this.cache(); this.push(); },
+  async push() {
+    if (this.busy) { clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), 700); return; }
+    this.busy = true;
+    try {
+      for (const id of [...this.gone]) { await this.api('sc_ssa_squads?id=eq.' + id, 'DELETE', null, 'return=representation'); this.gone.delete(id); }
+      for (const id of [...this.dirty]) {
+        const s = this.squads.find(x => x.id === id);
+        this.dirty.delete(id);
+        if (!s) continue;
+        try { await this.api('sc_ssa_squads?on_conflict=id', 'POST', { id: s.id, name: s.name, data: s, updated_at: new Date().toISOString() }, 'resolution=merge-duplicates,return=minimal'); }
+        catch (e) { this.dirty.add(id); throw e; }
+      }
+      say(this.dirty.size ? 'Saving...' : 'All changes saved');
+    } catch (e) { say('Not saved online yet. Kept on this device.', true); }
+    this.busy = false; this.cache();
+  }
+};
+window.addEventListener('online', () => store.push());
+setInterval(() => { if (store.dirty.size || store.gone.size) store.push(); }, 30000);
+
+// ===== HELPERS =====
+const $ = s => document.querySelector(s);
+const app = $('#app'), dlg = $('#dlg');
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const say = (t, bad) => { const e = $('#status'); e.textContent = t; e.className = bad ? 'bad' : ''; };
+const km = m => (m / 1000).toFixed(1) + ' km';
+const pill = f => `<span class="pill f-${f}">${FOCUS[f].name}</span>`;
+let sq = null, draft = null, week = null, track = 'A', slot = null, sess = null;
+function draw(html, wide, keep) { app.className = wide ? 'wide' : ''; app.innerHTML = html; if (!keep) window.scrollTo(0, 0); }
+// Every button names an action, so user text never ends up inside code
+const act = {};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act[b.dataset.a](b.dataset.v, b); });
+
+// ===== SQUAD LIST =====
+act.home = () => {
+  sq = null;
+  draw(`<h1>Your squads</h1><p class="sub">Each squad has its own yearly plan. You can have up to three.</p>
+  ${store.squads.map(s => { const p = generatePlan(s), w = p.weeks.find(x => x.start === mondayOf(todayIso()));
+    return `<button class="card squad" data-a="open" data-v="${esc(s.id)}"><strong>${esc(s.name)}</strong><span class="note">${w ? `Week ${w.n} of ${p.weeks.length}: ${PHASES[w.phase]}, ${w.vol} km` : `${fmtDate(p.start, { year:'numeric' })} to ${fmtDate(s.end, { year:'numeric' })}`}</span></button>`; }).join('')}
+  ${store.squads.length < 3 ? `<button class="btn main" data-a="newSquad">${store.squads.length ? 'Add a squad' : 'Create your first squad'}</button>` : ''}`);
+};
+act.open = id => { sq = store.squads.find(s => s.id === id); act.year(); };
+
+// ===== SETUP STEPS =====
+act.newSquad = () => {
+  const start = mondayOf(todayIso()), L = LEVELS.state;
+  draft = { id: crypto.randomUUID(), name:'', level:'state', pool:'25', start, end: addDays(start, 363), meets: [], week: Object.assign({}, L.week), swims: L.swims, peak: L.peak, low: L.low, edits: {}, sessions: {}, isNew: true };
+  step1();
+};
+act.setup = () => { draft = JSON.parse(JSON.stringify(sq)); step1(); };
+const bars = n => `<div class="steps" role="img" aria-label="Step ${n} of 4">${[1,2,3,4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
+const nav = (back, next, label) => `<p class="err" id="err" role="alert"></p><div class="row"><button class="btn" data-a="${back}">Back</button><button class="btn main grow" data-a="${next}">${label || 'Next'}</button></div>`;
+const fail = t => { $('#err').textContent = t; return false; };
+
+function step1() {
+  draw(`${bars(1)}<h1>About the squad</h1><p class="sub">The level sets sensible starting points. You can change everything later.</p>
+  <label>Squad name<input id="q-name" maxlength="60" value="${esc(draft.name)}" placeholder="e.g. Sprint Squad"></label>
+  <label>Level<select id="q-level">${Object.entries(LEVELS).map(([k, l]) => `<option value="${k}" ${k === draft.level ? 'selected' : ''}>${l.name}</option>`).join('')}</select></label>
+  <label>Main training pool<select id="q-pool"><option value="25" ${draft.pool === '25' ? 'selected' : ''}>25 m</option><option value="50" ${draft.pool === '50' ? 'selected' : ''}>50 m</option><option value="both" ${draft.pool === 'both' ? 'selected' : ''}>Both</option></select></label>
+  <div class="row"><label class="grow">Season starts<input type="date" id="q-start" value="${esc(draft.start)}"></label><label class="grow">Season ends<input type="date" id="q-end" value="${esc(draft.end)}"></label></div>
+  ${nav('cancel', 'to2')}`);
+}
+act.cancel = () => draft.isNew ? act.home() : act.year();
+act.to2 = () => {
+  const level = $('#q-level').value;
+  draft.name = $('#q-name').value.trim(); draft.pool = $('#q-pool').value; draft.start = $('#q-start').value; draft.end = $('#q-end').value;
+  if (level !== draft.level) { const L = LEVELS[level]; Object.assign(draft, { level, week: Object.assign({}, L.week), swims: L.swims, peak: L.peak, low: L.low }); }
+  if (!draft.name) return fail('Give the squad a name.');
+  if (!draft.start || !draft.end) return fail('Choose both season dates.');
+  const days = (toMs(draft.end) - toMs(draft.start)) / DAY;
+  if (days < 27) return fail('The season needs to be at least 4 weeks long.');
+  if (days > 412) return fail('Keep the season to 59 weeks or less.');
+  step2();
+};
+const readMeets = () => { draft.meets = [...document.querySelectorAll('[data-meet]')].map(c => ({ name: c.querySelector('.m-n').value.trim(), start: c.querySelector('.m-s').value, end: c.querySelector('.m-e').value, taper: c.querySelector('.m-t').value, split: c.querySelector('.m-x').checked })); };
+function step2(keep) {
+  draw(`${bars(2)}<h1>Main meets</h1><p class="sub">The plan is built backwards from the meets you taper for.</p>
+  ${draft.meets.map((m, i) => `<div class="card" data-meet><label>Meet name<input class="m-n" maxlength="60" value="${esc(m.name)}" placeholder="e.g. State LC Champs"></label>
+    <div class="row"><label class="grow">First day<input type="date" class="m-s" value="${esc(m.start)}"></label><label class="grow">Last day<input type="date" class="m-e" value="${esc(m.end)}"></label></div>
+    <label>Taper<select class="m-t"><option value="full" ${m.taper === 'full' ? 'selected' : ''}>Full taper (3 weeks)</option><option value="small" ${m.taper === 'small' ? 'selected' : ''}>Small taper (1 week)</option><option value="none" ${m.taper === 'none' ? 'selected' : ''}>Train through</option></select></label>
+    <label class="check"><input type="checkbox" class="m-x" ${m.split ? 'checked' : ''}>Some swimmers aren't going, so plan them a normal week too</label>
+    <button class="link" data-a="delMeet" data-v="${i}">Remove meet</button></div>`).join('')}
+  <button class="btn" data-a="addMeet">Add a meet</button>${nav('to1', 'to3')}`, false, keep);
+}
+act.to1 = () => { readMeets(); step1(); };
+act.addMeet = () => { readMeets(); draft.meets.push({ name:'', start:'', end:'', taper:'full', split:false }); step2(true); };
+act.delMeet = i => { readMeets(); draft.meets.splice(+i, 1); step2(true); };
+act.to3 = () => {
+  readMeets(); draft.meets = draft.meets.filter(m => m.name || m.start);
+  for (const m of draft.meets) {
+    const err = !m.name || !m.start ? 'Every meet needs a name and a first day.' : m.end && m.end < m.start ? `${m.name} ends before it starts.` : m.start < draft.start || m.start > draft.end ? `${m.name} is outside your season dates.` : m.end && toMs(m.end) - toMs(m.start) > 20 * DAY ? `${m.name} is longer than 3 weeks. Check the dates.` : '';
+    if (err) return fail(err);
+  }
+  step3();
+};
+const SHORT = { A1:'Recovery', A2:'Zone 2', EN2:'Threshold', EN3:'VO2 max', SP:'Speed' };
+function step3() {
+  const opt = v => `<option value="">None</option>` + Object.entries(FOCUS).map(([k, f]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${SHORT[k]}</option>`).join('');
+  draw(`${bars(3)}<h1>Typical week</h1><p class="sub">We've suggested a week for this level. Change it to match your pool times.</p>
+  <div class="card weekgrid"><span></span><b>AM</b><b>PM</b>${DAYS.map((d, i) => `<b>${d}</b>` + ['AM','PM'].map(s => `<select data-slot="${i}${s}" aria-label="${d} ${s}" class="${draft.week[i + s] ? 'on' : ''}">${opt(draft.week[i + s])}</select>`).join('')).join('')}</div>
+  <p class="note" id="offered"></p>
+  <label>How many of these does one swimmer usually do?<input type="number" id="q-swims" min="1" max="14" inputmode="numeric" value="${esc(draft.swims)}"></label>
+  ${nav('back2', 'to4')}`);
+  countSlots();
+}
+const readWeek = () => { draft.week = {}; document.querySelectorAll('[data-slot]').forEach(s => { if (s.value) draft.week[s.dataset.slot] = s.value; }); draft.swims = Math.round(+$('#q-swims').value); };
+const countSlots = () => { $('#offered').textContent = [...document.querySelectorAll('[data-slot]')].filter(s => s.value).length + ' sessions on offer each week.'; };
+document.addEventListener('change', e => { if (e.target.dataset.slot) { e.target.className = e.target.value ? 'on' : ''; countSlots(); } });
+act.back2 = () => { readWeek(); step2(); };
+act.to4 = () => {
+  readWeek(); const n = Object.keys(draft.week).length;
+  if (!n) return fail('Add at least one session.');
+  if (!(draft.swims >= 1 && draft.swims <= n)) return fail(`Enter a number from 1 to ${n}.`);
+  step4();
+};
+function step4() {
+  draw(`${bars(4)}<h1>Weekly volume</h1><p class="sub">This is what one swimmer covers, not everything on offer.</p>
+  <label>Biggest training week (km)<input type="number" id="q-peak" min="2" max="100" step="0.5" inputmode="decimal" value="${esc(draft.peak)}"></label>
+  <label>Rest week (km)<input type="number" id="q-low" min="0.5" max="60" step="0.5" inputmode="decimal" value="${esc(draft.low)}"></label>
+  <p class="note" id="per"></p>${nav('back3', 'finish', draft.isNew ? 'Build my year' : 'Update my year')}`);
+  const show = () => { const v = +$('#q-peak').value; $('#per').textContent = v ? `That's about ${(v / draft.swims).toFixed(1)} km a session in the biggest week.` : ''; };
+  $('#q-peak').addEventListener('input', show); show();
+}
+act.back3 = () => { draft.peak = +$('#q-peak').value; draft.low = +$('#q-low').value; step3(); };
+act.finish = () => {
+  draft.peak = +$('#q-peak').value; draft.low = +$('#q-low').value;
+  if (!(draft.peak >= 2 && draft.peak <= 100)) return fail('Enter a biggest week between 2 and 100 km.');
+  if (!(draft.low >= 0.5 && draft.low < draft.peak)) return fail('The rest week needs to be smaller than the biggest week.');
+  const fresh = draft.isNew; delete draft.isNew;
+  if (fresh) store.squads.unshift(draft); else store.squads[store.squads.findIndex(s => s.id === draft.id)] = draft;
+  sq = draft; store.changed(sq); act.year();
+};
+
+// ===== YEAR PLAN =====
+const HUES = [['#d5eddc','#a9d8b8','#5fae78'],['#d6e7fb','#a9ccf5','#5b9ae0'],['#ffecc9','#ffd083','#f29a2e'],['#fbdbe5','#f5adc4','#e0608c'],['#e5dcf5','#cbb8ec','#9474cf']];
+const shade = w => w.phase === 'rest' ? '#eeeef3' : HUES[w.cycle % HUES.length][w.phase === 'gen' ? 0 : w.phase === 'spec' ? 1 : 2];
+function spans(ws, f) { const out = []; ws.forEach(w => { const k = f(w), l = out[out.length - 1]; if (l && l.k === k) l.n++; else out.push({ k, n: 1, w }); }); return out; }
+act.year = () => {
+  const p = generatePlan(sq), ws = p.weeks, now = mondayOf(todayIso()), max = Math.max(...ws.map(w => w.vol));
+  const cur = ws.find(w => w.start === now);
+  const line = (name, f, cls) => `<tr class="${cls || ''}"><th scope="row">${name}</th>${ws.map(f).join('')}</tr>`;
+  const v = t => `<div class="v">${esc(t)}</div>`;
+  draw(`<div class="narrow"><button class="link" data-a="home">← All squads</button><h1>${esc(sq.name)}</h1>
+  <p class="sub">${ws.length} weeks, ${fmtDate(p.start, { year:'numeric' })} to ${fmtDate(addDays(ws[ws.length - 1].start, 6), { year:'numeric' })}</p>
+  <div class="row">${cur ? `<button class="btn main" data-a="week" data-v="${cur.i}">Open this week</button>` : `<button class="btn main" data-a="week" data-v="0">Open week 1</button>`}<button class="btn" data-a="setup">Change setup</button></div>
+  <p class="note" style="margin-top:12px">Tap a week number to see its sessions or edit it. Swipe sideways to see the whole year.</p></div>
+  <div class="scroll" id="yr" tabindex="0" aria-label="Year plan"><table class="year">
+  <tr><th scope="row">Month</th>${spans(ws, w => w.start.slice(0, 7)).map(s => `<td colspan="${s.n}" style="background:#e3eefb">${fmtDate(s.w.start, { day: undefined, month: s.n > 1 ? 'long' : 'short' })}</td>`).join('')}</tr>
+  ${line('Week', w => `<td class="wk ${w.start === now ? 'now' : ''}"><button data-a="week" data-v="${w.i}" aria-label="Week ${w.n}">${w.n}${w.edited ? '*' : ''}</button></td>`)}
+  ${line('Starts', w => `<td>${v(fmtDate(w.start))}</td>`).replace('<tr class=""', '<tr style="height:64px"')}
+  ${line('Meets', w => `<td class="${w.meets.some(m => m.taper !== 'none') ? 'key' : w.meets.length ? 'minor' : ''}">${v(w.meets.map(m => m.name).join(', '))}</td>`, 'tall')}
+  <tr><th scope="row">Cycle</th>${spans(ws, w => w.cycle).map(s => `<td colspan="${s.n}" style="background:${HUES[s.k % 5][0]}">${s.n > 2 ? esc(`${s.k + 1}: ${p.cycles[s.k]}`) : s.k + 1}</td>`).join('')}</tr>
+  <tr class="tall"><th scope="row">Phase</th>${spans(ws, w => w.cycle + w.phase).map(s => `<td colspan="${s.n}" style="background:${shade(s.w)};vertical-align:middle">${s.n > 2 ? PHASES[s.w.phase] : v(PHASES[s.w.phase])}</td>`).join('')}</tr>
+  ${line('Volume', w => `<td><div style="height:${Math.round(w.vol / max * 104)}px;background:${shade(w) === '#eeeef3' ? '#c4c4d2' : shade(w)}"></div></td>`, 'bars')}
+  ${line('Km', w => `<td>${w.vol}</td>`)}
+  ${line('Focus', w => `<td class="${w.focus === 'TEST' ? 'test' : ''}">${v(w.focus)}</td>`, 'tall')}
+  ${line('Aerobic %', w => `<td style="background:#c3e2fb">${w.aero}</td>`)}
+  ${line('Race pace %', w => `<td style="background:#ffd59a">${w.rp}</td>`)}
+  ${line('Speed %', w => `<td style="background:#f3a9a9">${w.speed}</td>`)}
+  </table></div>
+  <div class="narrow"><p class="note">* You've edited this week.</p><button class="link" style="color:var(--red)" data-a="delSquad">Delete this squad</button></div>`, true);
+  if (cur) $('#yr').scrollLeft = Math.max(0, cur.i * 35 - 80);
+};
+act.delSquad = () => { if (confirm(`Delete ${sq.name} and all its sessions? This can't be undone.`)) { store.remove(sq); act.home(); } };
+
+// ===== WEEK =====
+act.week = i => { const ws = generatePlan(sq).weeks; week = ws[Math.max(0, Math.min(ws.length - 1, +i))]; if (!week.split) track = 'A'; drawWeek(); };
+act.track = t => { track = t; drawWeek(); };
+function drawWeek() {
+  const w = week, last = generatePlan(sq).weeks.length - 1, r = weekSessions(sq, w, w.split ? track : 'A'), b = w.split && track === 'B';
+  draw(`<button class="link" data-a="year">← Year plan</button><h1>Week ${w.n}: ${b ? 'Training week' : PHASES[w.phase]}</h1>
+  <p class="sub">${fmtDate(w.start)} to ${fmtDate(addDays(w.start, 6))}. ${b ? w.volB : w.vol} km a swimmer, doing ${r.swims} of the ${r.list.length} sessions.</p>
+  ${w.meets.map(m => `<div class="card"><strong>${esc(m.name)}</strong><br><span class="note">${fmtDate(m.start)}${m.end !== m.start ? ' to ' + fmtDate(m.end) : ''}</span></div>`).join('')}
+  ${w.focus === 'TEST' ? '<div class="card"><strong>Test week</strong><br><span class="note">Use one of the quality sessions for your test set.</span></div>' : ''}
+  ${w.split ? `<div class="tabs"><button class="btn sm" data-a="track" data-v="A" aria-pressed="${!b}">Going to the meet</button><button class="btn sm" data-a="track" data-v="B" aria-pressed="${b}">Not going</button></div>` : ''}
+  ${r.list.map(o => { const s = (sq.sessions || {})[o.key];
+    return `<button class="slot ${s && s.done ? 'isdone' : ''}" data-a="session" data-v="${o.key}"><span class="t"><b>${DAYS[o.d]} ${o.s}</b><span>${fmtDate(o.date)}</span></span><span class="m"><b>${pill(s ? s.focus : o.focus)}</b><span>${o.meet ? 'Meet day: ' + esc(o.meet.name) : km(s ? total(s.blocks) : o.target) + (s ? '' : ' target')}${s && s.done ? ' · Done' : s ? ' · Edited' : ''}</span></span><span aria-hidden="true">›</span></button>`; }).join('')}
+  <div class="row" style="margin-top:14px"><button class="btn" data-a="week" data-v="${w.i - 1}" ${w.i ? '' : 'disabled'}>← Previous</button><button class="btn grow" data-a="week" data-v="${w.i + 1}" ${w.i < last ? '' : 'disabled'}>Next →</button></div><button class="btn" style="width:100%;margin-top:10px" data-a="editWeek">Edit this week's plan</button>`);
+}
+act.editWeek = () => {
+  const w = week;
+  dlg.innerHTML = `<h1>Edit week ${w.n}</h1>
+  <label>Volume (km)<input type="number" id="e-vol" step="0.5" min="0.5" max="120" inputmode="decimal" value="${w.vol}"></label>
+  <label>Phase<select id="e-phase">${Object.entries(PHASES).map(([k, n]) => `<option value="${k}" ${k === w.phase ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+  <label>Focus<input id="e-focus" maxlength="40" value="${esc(w.focus)}"></label>
+  <div class="row"><label class="grow">Aerobic %<input type="number" id="e-aero" min="0" max="100" value="${w.aero}"></label><label class="grow">Race pace %<input type="number" id="e-rp" min="0" max="100" value="${w.rp}"></label></div>
+  <p class="note">Speed makes up the rest.</p><p class="err" id="err" role="alert"></p>
+  <div class="row"><button class="btn" data-a="closeDlg">Cancel</button>${w.edited ? '<button class="btn" data-a="resetWeek">Undo my edits</button>' : ''}<button class="btn main grow" data-a="saveWeek">Save</button></div>`;
+  dlg.showModal();
+};
+act.closeDlg = () => dlg.close();
+act.saveWeek = () => {
+  const vol = +$('#e-vol').value, aero = Math.round(+$('#e-aero').value), rp = Math.round(+$('#e-rp').value);
+  if (!(vol >= 0.5 && vol <= 120)) return fail('Enter a volume between 0.5 and 120 km.');
+  if (aero < 0 || rp < 0 || aero + rp > 100) return fail('Aerobic and race pace can add up to 100% at most.');
+  sq.edits = sq.edits || {}; sq.edits[week.start] = { vol, aero, rp, phase: $('#e-phase').value, focus: $('#e-focus').value.trim() || PHASES[$('#e-phase').value] };
+  store.changed(sq); dlg.close(); act.week(week.i);
+};
+act.resetWeek = () => { delete sq.edits[week.start]; store.changed(sq); dlg.close(); act.week(week.i); };
+
+// ===== SESSION =====
+const total = bl => bl.reduce((t, b) => t + (+b.volume || 0), 0);
+const KIND = { warmup:'Warm up', main:'Main set', filler:'Extra set', skills:'Skills', custom:'Your own set' };
+act.session = key => {
+  slot = weekSessions(sq, week, week.split ? track : 'A').list.find(o => o.key === key);
+  const saved = (sq.sessions || {})[key];
+  sess = saved ? JSON.parse(JSON.stringify(saved)) : { focus: slot.focus, blocks: buildSession(slot.focus, slot.target, sq.id + key), notes:'', done:false };
+  drawSession();
+};
+function keep() { sq.sessions = sq.sessions || {}; sq.sessions[slot.key] = JSON.parse(JSON.stringify(sess)); store.changed(sq); }
+function setHTML(lines) {
+  let inside = false;
+  return lines.map(l => { const t = l.trim();
+    if (!t) return ''; if (t === ']') { inside = false; return ''; }
+    if (t.startsWith('---')) { const r = t.replace(/^-+/, '').trim(); return '<hr>' + (r ? `<div class="hd">${esc(r)}</div>` : ''); }
+    if (t.startsWith('##')) return `<div class="hd">${esc(t.replace(/^#+/, '').trim())}</div>`;
+    const m = t.match(/^(.*?)\s*\[$/); if (m) { inside = true; const n = m[1].match(/^(\d+)(x|\s+rounds?)?$/i); return `<div class="rd">${n ? n[1] + ' rounds' : esc(m[1])}</div>`; }
+    return `<div class="${inside ? 'in' : ''}">${esc(t)}</div>`; }).join('');
+}
+function drawSession(stay) {
+  draw(`<button class="link" data-a="week" data-v="${week.i}">← Week ${week.n}</button><h1>${DAYS[slot.d]} ${slot.s}</h1>
+  <p class="sub">${fmtDate(slot.date, { weekday:'long' })} ${pill(sess.focus)}</p>
+  <p class="note" style="margin-bottom:14px">${km(total(sess.blocks))} built, ${km(slot.target)} target${sess.done ? '. <b style="color:var(--green)">Done</b>' : ''}</p>
+  ${sess.blocks.map((b, i) => `<section class="card block"><div class="top"><span class="kind">${KIND[b.type]}</span><span class="note">${(+b.volume || 0).toLocaleString()} m</span></div><h3>${esc(b.name)}</h3><div class="set">${setHTML(b.set)}</div>${b.notes ? `<p class="note">${esc(b.notes)}</p>` : ''}
+    <div class="row" style="margin-top:12px"><button class="btn sm" data-a="edit" data-v="${i}">Edit</button><button class="btn sm" data-a="swap" data-v="${i}">Swap</button><button class="btn sm" data-a="up" data-v="${i}" ${i ? '' : 'disabled'} aria-label="Move up">↑</button><button class="btn sm" data-a="down" data-v="${i}" ${i < sess.blocks.length - 1 ? '' : 'disabled'} aria-label="Move down">↓</button><button class="btn sm danger" data-a="cut" data-v="${i}">Remove</button></div></section>`).join('')}
+  <button class="btn" data-a="add">Add a set</button>
+  <h2>Notes</h2><textarea id="notes" rows="3" aria-label="Session notes" placeholder="How did it go?">${esc(sess.notes)}</textarea>
+  <div class="row" style="margin-top:14px"><button class="btn ${sess.done ? 'done' : 'main'} grow" data-a="done">${sess.done ? 'Done ✓ (tap to undo)' : 'Mark as done'}</button>${(sq.sessions || {})[slot.key] ? '<button class="btn" data-a="reset">Start again</button>' : ''}</div>`, false, stay);
+  $('#notes').addEventListener('input', e => { sess.notes = e.target.value; keep(); });
+}
+const after = () => { keep(); drawSession(true); };
+act.up = i => { i = +i; sess.blocks.splice(i - 1, 0, sess.blocks.splice(i, 1)[0]); after(); };
+act.down = i => { i = +i; sess.blocks.splice(i + 1, 0, sess.blocks.splice(i, 1)[0]); after(); };
+act.cut = i => { sess.blocks.splice(+i, 1); after(); };
+act.done = () => { sess.done = !sess.done; after(); };
+act.reset = () => { if (!confirm('Go back to the suggested session? Your changes and notes for it will be lost.')) return; delete sq.sessions[slot.key]; store.changed(sq); act.session(slot.key); };
+act.edit = i => {
+  const b = sess.blocks[+i];
+  dlg.innerHTML = `<h1>Edit set</h1><label>Name<input id="b-name" maxlength="80" value="${esc(b.name)}"></label><label>Distance (m)<input type="number" id="b-vol" min="0" max="20000" step="25" inputmode="numeric" value="${+b.volume || 0}"></label>
+  <label>The set, one line each<textarea id="b-set" rows="10">${esc(b.set.join('\n'))}</textarea></label><label>Coaching notes<textarea id="b-notes" rows="2">${esc(b.notes)}</textarea></label>
+  <div class="row"><button class="btn" data-a="closeDlg">Cancel</button><button class="btn main grow" data-a="saveBlock" data-v="${i}">Save</button></div>`;
+  dlg.showModal();
+};
+act.saveBlock = i => { const b = sess.blocks[+i]; b.name = $('#b-name').value.trim() || 'Set'; b.volume = Math.max(0, Math.round(+$('#b-vol').value || 0)); b.set = $('#b-set').value.split('\n'); b.notes = $('#b-notes').value.trim(); dlg.close(); after(); };
+let pickAt = null, pickType = 'main', pickFocus = '';
+act.swap = i => { pickAt = +i; pickType = LIBRARY[sess.blocks[+i].type] ? sess.blocks[+i].type : 'main'; pickFocus = pickType === 'main' ? sess.focus : ''; picker(); dlg.showModal(); };
+act.add = () => { pickAt = null; pickType = 'filler'; pickFocus = ''; picker(); dlg.showModal(); };
+act.pickType = t => { pickType = t; pickFocus = ''; picker(); };
+act.pickFocus = f => { pickFocus = pickFocus === f ? '' : f; picker(); };
+function picker() {
+  const list = LIBRARY[pickType].map((b, i) => ({ b, i })).filter(x => !pickFocus || FOCUS[pickFocus].match.test(x.b.energy));
+  dlg.innerHTML = `<h1>${pickAt === null ? 'Add a set' : 'Swap this set'}</h1>
+  <div class="tabs" style="flex-wrap:wrap">${['warmup','main','filler','skills'].map(t => `<button class="btn sm" data-a="pickType" data-v="${t}" aria-pressed="${t === pickType}">${KIND[t]}</button>`).join('')}</div>
+  ${pickType === 'main' ? `<div class="row">${Object.keys(FOCUS).map(f => `<button class="btn sm" data-a="pickFocus" data-v="${f}" style="${f === pickFocus ? 'border-color:var(--amber);color:var(--amber)' : ''}" aria-pressed="${f === pickFocus}">${FOCUS[f].name}</button>`).join('')}</div>` : ''}
+  <button class="pick" data-a="choose" data-v="own"><b>Write your own</b></button>
+  ${list.map(x => `<button class="pick" data-a="choose" data-v="${x.i}"><span><b>${esc(x.b.name)}</b><br><span class="note">${esc(x.b.notes || '')}</span></span><span class="note" style="white-space:nowrap">${esc(x.b.volume)}</span></button>`).join('')}
+  <div class="row" style="margin-top:14px"><button class="btn grow" data-a="closeDlg">Close</button></div>`;
+}
+act.choose = v => {
+  const own = v === 'own', b = own ? { type:'custom', name:'My set', volume:0, energy:'', notes:'', set:[] } : copyBlock(LIBRARY[pickType][+v], pickType);
+  if (pickAt === null) { sess.blocks.push(b); pickAt = sess.blocks.length - 1; } else sess.blocks[pickAt] = b;
+  dlg.close(); after(); if (own) act.edit(pickAt);
+};
+
+// ===== START =====
+(async () => {
+  const stop = (h, t) => draw(`<h1>${h}</h1><p class="sub">${t}</p><a class="btn main" href="/" style="text-decoration:none">Go to StrokeCraft</a>`);
+  if (!auth.read()) return stop('Sign in first', 'SSA uses your StrokeCraft login. Sign in there, then open the SSA tile.');
+  try { store.email = JSON.parse(atob(auth.read().access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email.toLowerCase(); } catch (e) { return stop('Sign in again', 'We couldn\'t read your login.'); }
+  try {
+    const u = await store.api('sc_users?select=tier&limit=1');
+    if (!u[0] || u[0].tier !== 'elite') return stop('SSA is part of Elite', 'Your current plan doesn\'t include Swim Set Architect.');
+  } catch (e) {
+    if (!auth.read()) return stop('Sign in again', 'Your login has expired.');
+    if (!localStorage.getItem(store.key())) return stop('Can\'t connect', 'Check your connection and try again.');
+  }
+  try { await store.load(); } catch (e) { return stop('Can\'t load your squads', 'Check your connection and try again.'); }
+  act.home();
+})();
+</script>
+</body>
+</html>
