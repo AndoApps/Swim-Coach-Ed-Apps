@@ -744,13 +744,16 @@ function weekSessions(sq, w, track) {
 
 const volOf = b => { const m = String(b.volume || '').replace(/,/g, '').match(/\d+/); return m ? +m[0] : 0; };
 
+// Every line of work is kick. Kick/drill/swim mixes stay with the extra sets.
+const isKick = b => { const w = b.set.filter(l => /^\s*\d+x\d+/.test(l) && !/^\s*\dx (FR|FL|BA|BR)/i.test(l)); return w.length > 0 && w.every(l => /kick/i.test(l)); };
+
 // The built-in library, tidied once: a focus on every main set, exact repeats left out
 const BUILT_IN = (() => {
   const seen = new Set(), out = [];
   for (const type of ['warmup','main','filler','skills']) for (const b of LIBRARY[type]) {
     const same = type + b.set.join('|').toLowerCase().replace(/\s+/g, ' ');
     if (seen.has(same)) continue; seen.add(same);
-    const x = { id: b.name, type, name: b.name, volume: volOf(b), notes: b.notes || '', set: b.set };
+    const x = { id: b.name, type: type === 'filler' && isKick(b) ? 'kick' : type, name: b.name, volume: volOf(b), notes: b.notes || '', set: b.set };
     if (type === 'main') {
       x.focus = Object.keys(SET_FOCUS).find(f => SET_FOCUS[f].includes(b.name)) || 'AER';
       if (x.focus === 'AER') x.kind = EASY.includes(b.name) ? 'easy' : SPRINTS.includes(b.name) ? 'sprints' : 'steady';
@@ -782,9 +785,9 @@ function chooseSet(sets, type, o) {
 }
 const total = bl => bl.reduce((t, b) => t + (+b.volume || 0), 0);
 function addInOrder(blocks, b) {
-  const rank = { warmup:0, main:1 }, k = b.type in rank ? rank[b.type] : 2;
-  let at = blocks.findIndex(x => (x.type in rank ? rank[x.type] : 2) > k);
-  if (k === 2 || at < 0) at = blocks.length;
+  const rank = { warmup:0, main:1, kick:2 }, k = b.type in rank ? rank[b.type] : 3;
+  let at = blocks.findIndex(x => (x.type in rank ? rank[x.type] : 3) > k);
+  if (k === 3 || at < 0) at = blocks.length;
   blocks.splice(at, 0, b); return blocks;
 }
 // Fills whatever is missing, and leaves the coach's own choices alone
@@ -792,6 +795,7 @@ function fillSession(sets, blocks, focus, target, easy, used) {
   const out = blocks.slice(), has = t => out.some(b => b.type === t), names = () => (used || []).concat(out.map(b => b.from));
   if (!has('warmup')) { const b = chooseSet(sets, 'warmup', { goal: Math.min(1000, target * 0.35), used: names() }); if (b) addInOrder(out, b); }
   if (!has('main')) { const b = chooseSet(sets, 'main', { focus, easy, goal: Math.max(300, target - total(out) - 400), used: names() }); if (b) addInOrder(out, b); }
+  if (!has('kick') && target - total(out) >= 250) { const left = target - total(out), b = chooseSet(sets.filter(x => x.volume && x.volume <= left + 150), 'kick', { goal: Math.min(left, 600), used: names() }); if (b) addInOrder(out, b); }
   for (let k = 0; k < 5 && target - total(out) >= 250; k++) {
     const left = target - total(out);
     const b = chooseSet(sets.filter(x => x.volume && x.volume <= left + 150), 'filler', { goal: Math.min(left, 900), used: names() });
@@ -802,11 +806,14 @@ function fillSession(sets, blocks, focus, target, easy, used) {
 
 // Squads saved with the first version's focus names
 function upgradeSquad(s) {
-  if (s.v >= 2) return false;
+  if (s.v >= 3) return false;
+  const kick = new Set(BUILT_IN.filter(x => x.type === 'kick').map(x => x.id));
+  for (const k in s.sessions || {}) s.sessions[k].blocks.forEach(b => { if (b.type === 'filler' && kick.has(b.from || b.name)) b.type = 'kick'; });
+  if (s.v === 2) { s.v = 3; return true; }
   const map = { A1:'AER', A2:'AER', EN2:'THR', EN3:'VO2', SP: s.level === 'sprint' ? 'PS' : 'RP' };
   for (const k in s.week || {}) s.week[k] = map[s.week[k]] || s.week[k];
   for (const k in s.sessions || {}) s.sessions[k].focus = map[s.sessions[k].focus] || s.sessions[k].focus;
-  s.v = 2; return true;
+  s.v = 3; return true;
 }
 
 // ===== DATA =====
@@ -897,7 +904,7 @@ act.open = id => { sq = store.squads.find(s => s.id === id); act.year(); };
 // ===== SETUP STEPS =====
 act.newSquad = () => {
   const start = mondayOf(todayIso()), L = LEVELS.state;
-  draft = { id: crypto.randomUUID(), name:'', level:'state', pool:'25', start, end: addDays(start, 363), meets: [], week: {}, swims: '', v: 2, peak: L.peak, low: L.low, edits: {}, sessions: {}, isNew: true };
+  draft = { id: crypto.randomUUID(), name:'', level:'state', pool:'25', start, end: addDays(start, 363), meets: [], week: {}, swims: '', v: 3, peak: L.peak, low: L.low, edits: {}, sessions: {}, isNew: true };
   step1();
 };
 act.setup = () => { draft = JSON.parse(JSON.stringify(sq)); step1(); };
@@ -1066,7 +1073,7 @@ act.saveWeek = () => {
 act.resetWeek = () => { delete sq.edits[week.start]; store.changed(sq); dlg.close(); act.week(week.i); };
 
 // ===== SESSION =====
-const KIND = { warmup:'Warm up', main:'Main set', filler:'Extra set', skills:'Skills', custom:'Your own set' };
+const KIND = { warmup:'Warm up', main:'Main set', kick:'Kick set', filler:'Extra set', skills:'Skills', custom:'Your own set' };
 act.session = key => {
   slot = weekSessions(sq, week, week.split ? track : 'A').list.find(o => o.key === key);
   const saved = (sq.sessions || {})[key];
@@ -1095,7 +1102,8 @@ function drawSession(stay) {
   ${full ? '' : `<button class="btn" style="width:100%;margin-bottom:12px" data-a="fill">${sess.blocks.length ? 'Fill in the rest for me' : 'Fill the whole session for me'}</button>`}
   ${has('warmup') ? '' : gap('warmup', 'Warm up')}
   ${has('main') ? sess.blocks.map(card).join('') : sess.blocks.map((b, i) => b.type === 'warmup' ? card(b, i) : '').join('') + gap('main', `${FOCUS[sess.focus].name} main set`) + sess.blocks.map((b, i) => b.type === 'warmup' ? '' : card(b, i)).join('')}
-  ${gap('filler', 'Extra sets, such as kick or pull')}
+  ${has('kick') ? '' : gap('kick', 'Kick set')}
+  ${gap('filler', 'Extra sets, such as pull or IM')}
   <h2>Notes</h2><textarea id="notes" rows="3" aria-label="Session notes" placeholder="How did it go?">${esc(sess.notes)}</textarea>
   <div class="row" style="margin-top:14px">${sess.blocks.length ? `<button class="btn ${sess.done ? 'done' : 'main'} grow" data-a="done">${sess.done ? 'Done ✓ (tap to undo)' : 'Mark as done'}</button>` : ''}${(sq.sessions || {})[slot.key] ? '<button class="btn" data-a="reset">Clear session</button>' : ''}</div>`, false, stay);
   $('#notes').addEventListener('input', e => { sess.notes = e.target.value; keep(); });
@@ -1106,7 +1114,7 @@ const used = () => usedThisWeek().concat(sess.blocks.map(b => b.from).filter(Boo
 act.fill = () => { sess.blocks = fillSession(library(), sess.blocks, sess.focus, slot.target, slot.easy, used()); after(); if (!sess.blocks.some(b => b.type === 'main')) alert(`There are no ${FOCUS[sess.focus].name} sets showing in your library.`); };
 act.auto = type => {
   const left = slot.target - total(sess.blocks);
-  const goal = type === 'warmup' ? Math.min(1000, slot.target * 0.35) : type === 'main' ? Math.max(300, left - 400) : Math.max(200, Math.min(left, 700));
+  const goal = type === 'warmup' ? Math.min(1000, slot.target * 0.35) : type === 'main' ? Math.max(300, left - 400) : Math.max(200, Math.min(left, type === 'kick' ? 600 : 700));
   const b = chooseSet(library(), type, { focus: sess.focus, easy: slot.easy, goal, used: used() });
   if (!b) return alert(type === 'main' ? `There are no ${FOCUS[sess.focus].name} sets showing in your library.` : 'There are no sets of that type showing in your library.');
   addInOrder(sess.blocks, b); after();
@@ -1148,7 +1156,7 @@ act.pickFor = type => { pickAt = null; pickType = type; pickFocus = type === 'ma
 act.swap = i => { pickAt = +i; pickType = sess.blocks[+i].type === 'custom' ? 'main' : sess.blocks[+i].type; pickFocus = pickType === 'main' ? sess.focus : ''; openPicker(); };
 act.pickType = t => { pickType = t; pickFocus = t === 'main' ? sess.focus : ''; picker(); };
 act.pickFocus = f => { pickFocus = pickFocus === f ? '' : f; picker(); };
-const typeTabs = (cur, a) => `<div class="tabs" style="flex-wrap:wrap">${['warmup','main','filler','skills'].map(t => `<button class="btn sm" data-a="${a}" data-v="${t}" aria-pressed="${t === cur}">${KIND[t]}</button>`).join('')}</div>`;
+const typeTabs = (cur, a) => `<div class="tabs" style="flex-wrap:wrap">${['warmup','main','kick','filler','skills'].map(t => `<button class="btn sm" data-a="${a}" data-v="${t}" aria-pressed="${t === cur}">${KIND[t]}</button>`).join('')}</div>`;
 const focusTabs = (cur, a) => `<div class="tabs" style="flex-wrap:wrap">${Object.keys(FOCUS).map(f => `<button class="btn sm" data-a="${a}" data-v="${f}" aria-pressed="${f === cur}">${FOCUS[f].name}</button>`).join('')}</div>`;
 const match = (x, t) => !t || (x.name + ' ' + x.notes + ' ' + (x.set || []).join(' ')).toLowerCase().includes(t.toLowerCase());
 const kindNote = x => x.kind ? AER_KIND[x.kind] + '. ' : '';
@@ -1204,7 +1212,7 @@ function drawLib(stay) {
 }
 let setId = null;
 function setForm(x, title) {
-  dlg.innerHTML = `<h1>${title}</h1><label>Type<select id="b-type">${['warmup','main','filler','skills'].map(t => `<option value="${t}" ${t === x.type ? 'selected' : ''}>${KIND[t]}</option>`).join('')}</select></label>${focusPick(x.focus)}
+  dlg.innerHTML = `<h1>${title}</h1><label>Type<select id="b-type">${['warmup','main','kick','filler','skills'].map(t => `<option value="${t}" ${t === x.type ? 'selected' : ''}>${KIND[t]}</option>`).join('')}</select></label>${focusPick(x.focus)}
   ${setFields(x)}<p class="err" id="err" role="alert"></p><div class="row"><button class="btn" data-a="closeDlg">Cancel</button><button class="btn main grow" data-a="saveSet">Save</button></div>`;
   const show = () => { $('#f-wrap').hidden = $('#b-type').value !== 'main'; }; $('#b-type').addEventListener('change', show); show();
   dlg.showModal();
