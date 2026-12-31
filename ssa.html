@@ -50,7 +50,10 @@ label.check{display:flex;gap:10px;align-items:center;color:var(--white)}
 .squad{width:100%;text-align:left;display:block}
 .squad strong{font-size:19px;display:block}
 .pill{display:inline-block;padding:3px 9px;border-radius:7px;font-size:13px;font-weight:700;color:#111;white-space:nowrap}
-.f-A1{background:#a9e5bb}.f-A2{background:#a8d4ff}.f-EN2{background:#ffd98a}.f-EN3{background:#ffb27d}.f-SP{background:#ff9d9d}
+.f-AER{background:#a8d4ff}.f-THR{background:#a9e5bb}.f-VO2{background:#ffd98a}.f-RP{background:#ffb27d}.f-LAC{background:#ff9d9d}.f-PS{background:#d9b8ff}
+.focus div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.focus dt{width:92px;flex:none}.focus dd{color:var(--soft);font-size:15px}
+.empty{border-style:dashed}
+details summary{cursor:pointer;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}details summary b{display:block}
 .slot{display:flex;width:100%;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:8px}
 .slot .t{width:64px;flex:none}.slot .t b{display:block}.slot .t span,.slot .m>span{color:var(--soft);font-size:13px}
 .slot .m{flex:1;min-width:0}.slot .m b{display:block;margin-bottom:3px}
@@ -398,6 +401,194 @@ const LIBRARY = {
 // Cycle 1: GC LC Prep (W1-9) | Cycle 2: Nat Age (W10-14) | Cycle 3: State SC (W15-31)
 // Cycle 4: State LC (W32-48) | Cycle 5: Rest (W49-52)
 
+// StrokeCraft pure speed sets
+LIBRARY.main.push(...[
+ {
+  "name": "Fifteen Club",
+  "volume": "600m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "Stop the round if the 15s slow down. 50 m pool: swim the second 25 from a dead start at halfway.",
+  "set": [
+   "3 rounds [",
+   "4x25 @ 2:00: 15 m flat out from a push, easy to the wall",
+   "100 easy, any stroke",
+   "]"
+  ]
+ },
+ {
+  "name": "Walk-Back Dives",
+  "volume": "475m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "Full recovery every time. 50 m pool: dive and sprint to the 25 m mark, then swim easy to the side.",
+  "set": [
+   "10x15 m dive, flat out. Walk back, go every 2:30",
+   "100 easy",
+   "5x25 dive, flat out to the wall. Walk back, go every 3:30",
+   "100 easy"
+  ]
+ },
+ {
+  "name": "Odds and Evens",
+  "volume": "500m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "The easy 25s are part of the rest. 50 m pool: swim the second 25 from a dead start at halfway.",
+  "set": [
+   "12x25 @ 2:15",
+   "ODDS: hit top speed by 15 m and hold it to the wall",
+   "EVENS: easy, long strokes",
+   "100 easy",
+   "4x25 @ 3:00 flat out from a push"
+  ]
+ },
+ {
+  "name": "Chute, Then Fly Free",
+  "volume": "600m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "The dive should feel light and fast after the chute. 50 m pool: swim the second chute 25 from a dead start at halfway.",
+  "set": [
+   "4 rounds [",
+   "2x25 with chute @ 1:30, flat out",
+   "1x25 dive, max effort, no chute",
+   "75 easy, then 2:00 rest",
+   "]"
+  ]
+ },
+ {
+  "name": "Shrinking Sprints",
+  "volume": "600m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "The shorter it gets, the faster it should be. 50 m pool: swim the second 25 from a dead start at halfway.",
+  "set": [
+   "4x25 @ 3:00 flat out to the wall",
+   "4x25 @ 2:30 flat out to 20 m",
+   "100 easy",
+   "4x25 @ 2:00 flat out to 15 m",
+   "4x25 @ 1:30 flat out to 10 m",
+   "100 easy"
+  ]
+ },
+ {
+  "name": "Number One and Free",
+  "volume": "450m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "Freestylers can use fly as their second stroke. 50 m pool: swim the second 25 from a dead start at halfway.",
+  "set": [
+   "3 rounds [",
+   "2x25 @ 2:30 best stroke, flat out",
+   "1x25 @ 2:30 freestyle, flat out",
+   "75 easy, as few strokes as possible",
+   "]"
+  ]
+ },
+ {
+  "name": "Legs First",
+  "volume": "400m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "Keep the kick going right into the wall. 50 m pool: swim the second 25 from a dead start at halfway.",
+  "set": [
+   "6x25 kick with board @ 1:45: 15 m flat out, easy in",
+   "100 easy",
+   "6x25 swim @ 2:30: flat out, driven by the legs"
+  ]
+ },
+ {
+  "name": "Dive Clusters",
+  "volume": "700m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "Coach checks the entry on every dive. 50 m pool: dive and sprint to the 25 m mark, then swim easy to the side.",
+  "set": [
+   "4 rounds [",
+   "3x25 dive: 15 m flat out, easy in. Walk back, 1:30 between dives",
+   "100 easy, then 2:00 rest",
+   "]"
+  ]
+ },
+ {
+  "name": "Two On, One Off",
+  "volume": "500m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "Keep the same rhythm when the fins come off. 50 m pool: swim the second 25 from a dead start at halfway.",
+  "set": [
+   "4 rounds [",
+   "2x25 with fins @ 2:00 flat out",
+   "50 easy, fins off",
+   "1x25 no fins, flat out. Match the fins tempo",
+   "2:00 rest",
+   "]"
+  ]
+ },
+ {
+  "name": "Finish Line",
+  "volume": "400m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "No breath in the last few strokes. Full extension onto the wall. 50 m pool: swim the second 25 from a dead start at halfway.",
+  "set": [
+   "8x25 @ 1:45: easy to mid-pool, turn there, flat out back to a race finish",
+   "100 easy",
+   "4x25 @ 3:00 flat out, nail the touch"
+  ]
+ },
+ {
+  "name": "In and Out",
+  "volume": "400m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "Attack the wall and carry the speed out. 50 m pool: start 12.5 m from the wall, and dive to the 25 m mark.",
+  "set": [
+   "8x25 @ 2:15: start at mid-pool, flat out in, race turn, flat out back to mid-pool",
+   "100 easy",
+   "4x25 dive @ 3:00 flat out"
+  ]
+ },
+ {
+  "name": "Beat the Board",
+  "volume": "300m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "Call out the times. 50 m pool: dive and sprint to the 25 m mark, then swim easy to the side.",
+  "set": [
+   "Coach writes each swimmer's best dive 25 on the whiteboard",
+   "8x25 dive @ 3:30 flat out, timed. Walk back",
+   "Match or beat the board to stay in. Two misses and you're done",
+   "100 easy"
+  ]
+ },
+ {
+  "name": "Arms Then All",
+  "volume": "500m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "Swim it with the arm speed you had on the pull. 50 m pool: swim the second 25 from a dead start at halfway.",
+  "set": [
+   "6x25 pull with paddles and buoy @ 2:00: 15 m flat out, easy in",
+   "100 easy",
+   "6x25 swim @ 2:00: 15 m flat out, easy in",
+   "100 easy"
+  ]
+ },
+ {
+  "name": "Halfway Explode",
+  "volume": "450m",
+  "energy": "SP-3",
+  "scalable": true,
+  "notes": "Go from easy to flat out in one stroke. 50 m pool: swim the second 25 from a dead start at halfway.",
+  "set": [
+   "8x25 @ 2:00: easy to halfway, explode to the wall",
+   "150 easy",
+   "4x25 @ 2:45 flat out from a push"
+  ]
+ }
+]);
 // ===== PLANNING RULES =====
 const DAY = 86400000;
 const toMs = iso => Date.UTC(+iso.slice(0,4), +iso.slice(5,7) - 1, +iso.slice(8,10));
@@ -409,18 +600,30 @@ const todayIso = () => { const d = new Date(); return toIso(Date.UTC(d.getFullYe
 
 const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const FOCUS = {
-  A1:  { name:'Recovery / skills',  weight:0.8, match:/A1|Skills/ },
-  A2:  { name:'Aerobic (Zone 2)',   weight:1.1, match:/^A2/ },
-  EN2: { name:'Threshold',          weight:1.1, match:/^EN-2/ },
-  EN3: { name:'VO2 max',            weight:0.95, match:/EN-3/ },
-  SP:  { name:'Speed / race pace',  weight:0.8, match:/^SP-|→SP-/ }
+  AER: { name:'Aerobic',    weight:1.05, desc:'Easy to steady swimming, from recovery and drills to longer aerobic sets. Some finish with a few sprints. Swimmers stay in control and could keep going.' },
+  THR: { name:'Threshold',  weight:1.1,  desc:'Comfortably hard. Swimmers hold a strong, even pace on short rest.' },
+  VO2: { name:'VO2 max',    weight:0.95, desc:'Very hard efforts lasting a few minutes, with enough rest to repeat them well. Once a week is usually plenty.' },
+  RP:  { name:'Race pace',  weight:0.85, desc:'Swimming at target race speed for a chosen event. Time every effort.' },
+  LAC: { name:'Lactate',    weight:0.75, desc:'Near flat-out efforts that really hurt. Swimmers fight to hold speed and technique as they tire.' },
+  PS:  { name:'Pure speed', weight:0.6,  desc:'Flat out over 25 m or less, with full recovery between efforts. Stop when the speed drops.' }
 };
+// Which focus each main set belongs to. Anything not listed is Aerobic.
+const SET_FOCUS = {
+  THR: ['3x Threshold IM Form Round','4x Threshold IM Form Round','4x Threshold IM Form Round v2','4x(2x100 Free + 4x50 Form + 100 EZ)','FREE FALL FLY'],
+  VO2: ['Norwegian 4x4 VO2 Max','16x75 Descending Send-off','Descending 100s @ 200 Race Pace','Descending Ladder + Pacing 100s'],
+  RP:  ['200 Race Simulation','30x50 Race Pace Ladder','Build to Time Trial','Race Pace + Resisted Swim','3x(8x25 @ 100 Pace + 6x50 P200) + Form Round'],
+  LAC: ['Broken 200 Descending Rest','Fierce Fly Set (FFS)','8x50 Dive Descending Send-off','3x Dive/Push Threshold'],
+  PS:  ['25 Dive Walkbacks + Short Sprints','8x25 Push Sprint Stroke + 6x50 Free Sprint',"Fifteen Club","Walk-Back Dives","Odds and Evens","Chute, Then Fly Free","Shrinking Sprints","Number One and Free","Legs First","Dive Clusters","Two On, One Off","Finish Line","In and Out","Beat the Board","Arms Then All","Halfway Explode"]
+};
+const AER_KIND = { easy:'Easy and technique', steady:'Steady', sprints:'With sprints' };
+const EASY = ['Fly Progression Ladder','6x200 IM Drill/Swim Fins','4x200 IM Drill/Swim + 4x200 Free Smooth DPS','4x400 IM Drill/Swim by 50 w Fins'];
+const SPRINTS = ['Aerobic to Sprint','4x4x100 Descending + Dive Sprint','8x100 Free + Dive Sprint + Dolphin','3x IM Fins + Free Aerobic + Sprint','6x100 Free + Dive Sprint + Push Sprint'];
 const PHASES = { gen:'Gen Prep', spec:'Spec Prep', taper:'Taper', meet:'Meet', rest:'Active Rest' };
 const LEVELS = {
-  national: { name:'National', peak:35, low:12, swims:10, week:{ '0AM':'A2','0PM':'EN2','1AM':'A2','1PM':'SP','2AM':'A1','2PM':'EN2','3AM':'A2','3PM':'EN3','4AM':'SP','4PM':'A1','5AM':'A2' } },
-  state:    { name:'State', peak:20, low:8, swims:6, week:{ '0PM':'A2','1PM':'EN2','2PM':'A1','3PM':'EN3','4PM':'SP','5AM':'A2' } },
-  sprint:   { name:'Sprint', peak:15, low:7, swims:5, week:{ '0AM':'SP','1AM':'SP','1PM':'A2','2PM':'A2','3AM':'SP','3PM':'A2','4AM':'SP','5AM':'SP' } },
-  dev:      { name:'Development', peak:10, low:4, swims:4, week:{ '0PM':'A2','2PM':'A1','3PM':'EN2','5AM':'SP' } }
+  national: { name:'National', peak:35, low:12, swims:10, week:{ '0AM':'AER','0PM':'THR','1AM':'AER','1PM':'LAC','2AM':'AER','2PM':'THR','3AM':'AER','3PM':'VO2','4AM':'RP','4PM':'AER','5AM':'AER' } },
+  state:    { name:'State', peak:20, low:8, swims:6, week:{ '0PM':'AER','1PM':'THR','2PM':'AER','3PM':'VO2','4PM':'RP','5AM':'AER' } },
+  sprint:   { name:'Sprint', peak:12, low:5, swims:5, week:{ '0AM':'PS','1AM':'RP','1PM':'AER','2PM':'AER','3AM':'PS','3PM':'AER','4AM':'LAC','5AM':'PS' } },
+  dev:      { name:'Development', peak:10, low:4, swims:4, week:{ '0PM':'AER','2PM':'AER','3PM':'THR','5AM':'PS' } }
 };
 const lerp = (a, b, t) => a + (b - a) * t;
 const half = n => Math.round(n * 2) / 2;
@@ -527,8 +730,9 @@ function weekSessions(sq, w, track) {
   const vol = (track === 'B' ? w.volB : w.vol) * 1000;
   offered.forEach(o => {
     o.focus = o.base;
-    if (phase === 'rest') o.focus = o.base === 'A2' || o.base === 'EN2' ? 'A2' : 'A1';
-    if (phase === 'taper' || phase === 'meet') o.focus = ({ EN3:'SP', EN2:'A2' })[o.base] || o.base;
+    if (phase === 'rest') o.focus = 'AER';
+    if (phase === 'taper' || phase === 'meet') o.focus = ({ VO2:'RP', THR:'AER' })[o.base] || o.base;
+    o.easy = phase === 'rest';
     o.date = addDays(w.start, o.d);
     o.meet = track !== 'B' && w.meets.find(m => o.date >= m.start && o.date <= m.end) || null;
     o.key = [w.start, o.d + o.s, track || 'A'].join('|');
@@ -539,33 +743,77 @@ function weekSessions(sq, w, track) {
 }
 
 const volOf = b => { const m = String(b.volume || '').replace(/,/g, '').match(/\d+/); return m ? +m[0] : 0; };
-function rng(seed) { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
-const copyBlock = (b, type) => ({ type, name: b.name, volume: volOf(b), energy: b.energy, notes: b.notes || '', set: (b.set || []).slice() });
 
-// Same squad, week and slot always gives the same session until it is edited
-function buildSession(focus, target, seed) {
-  const r = rng(seed), near = (list, goal, n) => { const s = list.map(b => ({ b, d: Math.abs(volOf(b) - goal) + r() * 150 })).sort((x, y) => x.d - y.d).slice(0, n); return s[Math.floor(r() * s.length)].b; };
-  const wu = near(LIBRARY.warmup, Math.min(1000, target * 0.3), 6);
-  let pool = LIBRARY.main.filter(b => FOCUS[focus].match.test(b.energy));
-  if (focus === 'A1') pool = pool.concat(LIBRARY.skills, LIBRARY.filler.filter(b => volOf(b) >= 400));
-  const main = near(pool, Math.max(400, target - volOf(wu) - 500), 4);
-  const blocks = [copyBlock(wu, 'warmup'), copyBlock(main, 'main')];
-  let total = volOf(wu) + volOf(main); const used = new Set([main.name]);
-  for (let k = 0; k < 3 && target - total >= 250; k++) {
-    const left = target - total;
-    const opts = LIBRARY.filler.filter(b => volOf(b) && volOf(b) <= left + 150 && !used.has(b.name));
-    if (!opts.length) break;
-    const f = near(opts, Math.min(left, 800), 4); used.add(f.name);
-    blocks.push(copyBlock(f, 'filler')); total += volOf(f);
+// The built-in library, tidied once: a focus on every main set, exact repeats left out
+const BUILT_IN = (() => {
+  const seen = new Set(), out = [];
+  for (const type of ['warmup','main','filler','skills']) for (const b of LIBRARY[type]) {
+    const same = type + b.set.join('|').toLowerCase().replace(/\s+/g, ' ');
+    if (seen.has(same)) continue; seen.add(same);
+    const x = { id: b.name, type, name: b.name, volume: volOf(b), notes: b.notes || '', set: b.set };
+    if (type === 'main') {
+      x.focus = Object.keys(SET_FOCUS).find(f => SET_FOCUS[f].includes(b.name)) || 'AER';
+      if (x.focus === 'AER') x.kind = EASY.includes(b.name) ? 'easy' : SPRINTS.includes(b.name) ? 'sprints' : 'steady';
+    }
+    out.push(x);
   }
-  return blocks;
+  return out;
+})();
+
+// The coach's own library: built-in sets, minus hidden ones, plus their own
+function fullLibrary(lib) {
+  const hidden = new Set(lib.hidden || []);
+  return (lib.custom || []).map(x => Object.assign({ own: true }, x))
+    .concat(BUILT_IN.map(x => (lib.moved || {})[x.id] ? Object.assign({}, x, lib.moved[x.id]) : x))
+    .map(x => Object.assign({}, x, { hidden: hidden.has(x.id) }));
+}
+const toBlock = x => ({ type: x.type, name: x.name, volume: +x.volume || 0, notes: x.notes || '', set: (x.set || []).slice(), from: x.id });
+
+// "Choose for me": a random set of the right kind that suits the distance left
+function chooseSet(sets, type, o) {
+  let pool = sets.filter(x => !x.hidden && x.type === type && (type !== 'main' || x.focus === o.focus));
+  if (type === 'main' && o.easy) { const e = pool.filter(x => x.kind !== 'sprints'); if (e.length) pool = e; }
+  const fresh = pool.filter(x => !(o.used || []).includes(x.id)); if (fresh.length) pool = fresh;
+  if (o.goal) {
+    const fits = pool.filter(x => Math.abs((+x.volume || 0) - o.goal) <= Math.max(300, o.goal * 0.35));
+    pool = fits.length >= 2 ? fits : pool.slice().sort((a, b) => Math.abs(a.volume - o.goal) - Math.abs(b.volume - o.goal)).slice(0, 2);
+  }
+  return pool.length ? toBlock(pool[Math.floor(Math.random() * pool.length)]) : null;
+}
+const total = bl => bl.reduce((t, b) => t + (+b.volume || 0), 0);
+function addInOrder(blocks, b) {
+  const rank = { warmup:0, main:1 }, k = b.type in rank ? rank[b.type] : 2;
+  let at = blocks.findIndex(x => (x.type in rank ? rank[x.type] : 2) > k);
+  if (k === 2 || at < 0) at = blocks.length;
+  blocks.splice(at, 0, b); return blocks;
+}
+// Fills whatever is missing, and leaves the coach's own choices alone
+function fillSession(sets, blocks, focus, target, easy, used) {
+  const out = blocks.slice(), has = t => out.some(b => b.type === t), names = () => (used || []).concat(out.map(b => b.from));
+  if (!has('warmup')) { const b = chooseSet(sets, 'warmup', { goal: Math.min(1000, target * 0.35), used: names() }); if (b) addInOrder(out, b); }
+  if (!has('main')) { const b = chooseSet(sets, 'main', { focus, easy, goal: Math.max(300, target - total(out) - 400), used: names() }); if (b) addInOrder(out, b); }
+  for (let k = 0; k < 5 && target - total(out) >= 250; k++) {
+    const left = target - total(out);
+    const b = chooseSet(sets.filter(x => x.volume && x.volume <= left + 150), 'filler', { goal: Math.min(left, 900), used: names() });
+    if (!b) break; out.push(b);
+  }
+  return out;
+}
+
+// Squads saved with the first version's focus names
+function upgradeSquad(s) {
+  if (s.v >= 2) return false;
+  const map = { A1:'AER', A2:'AER', EN2:'THR', EN3:'VO2', SP: s.level === 'sprint' ? 'PS' : 'RP' };
+  for (const k in s.week || {}) s.week[k] = map[s.week[k]] || s.week[k];
+  for (const k in s.sessions || {}) s.sessions[k].focus = map[s.sessions[k].focus] || s.sessions[k].focus;
+  s.v = 2; return true;
 }
 
 // ===== DATA =====
 const store = {
-  email: '', squads: [], dirty: new Set(), gone: new Set(), timer: null, busy: false,
+  email: '', lib: { custom: [], hidden: [], moved: {} }, libDirty: false, squads: [], dirty: new Set(), gone: new Set(), timer: null, busy: false,
   key() { return 'sc_ssa_' + this.email; },
-  cache() { try { localStorage.setItem(this.key(), JSON.stringify({ squads: this.squads, dirty: [...this.dirty], gone: [...this.gone] })); } catch (e) {} },
+  cache() { try { localStorage.setItem(this.key(), JSON.stringify({ lib: this.lib, libDirty: this.libDirty, squads: this.squads, dirty: [...this.dirty], gone: [...this.gone] })); } catch (e) {} },
   async api(path, method, body, prefer) {
     const token = await auth.token();
     if (!token) throw new Error('Signed out');
@@ -577,21 +825,25 @@ const store = {
   },
   async load() {
     let local = null; try { local = JSON.parse(localStorage.getItem(this.key())); } catch (e) {}
+    if (local && local.lib) { this.lib = local.lib; this.libDirty = !!local.libDirty; }
     try {
       const rows = await this.api('sc_ssa_squads?select=id,name,data&order=updated_at.desc');
+      if (!this.libDirty) { const l = await this.api('sc_ssa_library?select=data&limit=1'); if (l[0]) this.lib = Object.assign({ custom: [], hidden: [], moved: {} }, l[0].data); }
       const keep = local ? local.squads.filter(s => local.dirty.includes(s.id)) : [];
       this.gone = new Set(local ? local.gone || [] : []);
       this.squads = keep.concat(rows.map(r => Object.assign({}, r.data, { id: r.id, name: r.name })).filter(s => !keep.some(k => k.id === s.id) && !this.gone.has(s.id)));
       keep.forEach(s => this.dirty.add(s.id));
+      this.squads.forEach(s => { if (upgradeSquad(s)) this.dirty.add(s.id); });
       this.cache();
-      if (keep.length || this.gone.size) this.push();
+      if (this.dirty.size || this.gone.size || this.libDirty) this.push();
     } catch (e) {
       if (!local) throw e;
-      this.squads = local.squads; this.dirty = new Set(local.dirty); this.gone = new Set(local.gone || []);
+      this.squads = local.squads; this.squads.forEach(upgradeSquad); this.dirty = new Set(local.dirty); this.gone = new Set(local.gone || []);
       say('Offline. Showing the copy on this device.', true);
     }
   },
   changed(sq) { this.dirty.add(sq.id); this.cache(); say('Saving...'); clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), 700); },
+  libChanged() { this.libDirty = true; this.cache(); say('Saving...'); clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), 700); },
   remove(sq) { this.squads = this.squads.filter(s => s !== sq); this.dirty.delete(sq.id); this.gone.add(sq.id); this.cache(); this.push(); },
   async push() {
     if (this.busy) { clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), 700); return; }
@@ -605,19 +857,25 @@ const store = {
         try { await this.api('sc_ssa_squads?on_conflict=id', 'POST', { id: s.id, name: s.name, data: s, updated_at: new Date().toISOString() }, 'resolution=merge-duplicates,return=minimal'); }
         catch (e) { this.dirty.add(id); throw e; }
       }
-      say(this.dirty.size ? 'Saving...' : 'All changes saved');
+      if (this.libDirty) {
+        this.libDirty = false;
+        try { await this.api('sc_ssa_library?on_conflict=user_email', 'POST', { user_email: this.email, data: this.lib, updated_at: new Date().toISOString() }, 'resolution=merge-duplicates,return=minimal'); }
+        catch (e) { this.libDirty = true; throw e; }
+      }
+      say(this.dirty.size || this.libDirty ? 'Saving...' : 'All changes saved');
     } catch (e) { say('Not saved online yet. Kept on this device.', true); }
     this.busy = false; this.cache();
   }
 };
 window.addEventListener('online', () => store.push());
-setInterval(() => { if (store.dirty.size || store.gone.size) store.push(); }, 30000);
+setInterval(() => { if (store.dirty.size || store.gone.size || store.libDirty) store.push(); }, 30000);
 
 // ===== HELPERS =====
 const $ = s => document.querySelector(s);
 const app = $('#app'), dlg = $('#dlg');
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const say = (t, bad) => { const e = $('#status'); e.textContent = t; e.className = bad ? 'bad' : ''; };
+const library = () => fullLibrary(store.lib);
 const km = m => (m / 1000).toFixed(1) + ' km';
 const pill = f => `<span class="pill f-${f}">${FOCUS[f].name}</span>`;
 let sq = null, draft = null, week = null, track = 'A', slot = null, sess = null;
@@ -632,14 +890,14 @@ act.home = () => {
   draw(`<h1>Your squads</h1><p class="sub">Each squad has its own yearly plan. You can have up to three.</p>
   ${store.squads.map(s => { const p = generatePlan(s), w = p.weeks.find(x => x.start === mondayOf(todayIso()));
     return `<button class="card squad" data-a="open" data-v="${esc(s.id)}"><strong>${esc(s.name)}</strong><span class="note">${w ? `Week ${w.n} of ${p.weeks.length}: ${PHASES[w.phase]}, ${w.vol} km` : `${fmtDate(p.start, { year:'numeric' })} to ${fmtDate(s.end, { year:'numeric' })}`}</span></button>`; }).join('')}
-  ${store.squads.length < 3 ? `<button class="btn main" data-a="newSquad">${store.squads.length ? 'Add a squad' : 'Create your first squad'}</button>` : ''}`);
+  ${store.squads.length < 3 ? `<button class="btn main" data-a="newSquad">${store.squads.length ? 'Add a squad' : 'Create your first squad'}</button>` : ''} <button class="btn" data-a="lib">Set library</button>`);
 };
 act.open = id => { sq = store.squads.find(s => s.id === id); act.year(); };
 
 // ===== SETUP STEPS =====
 act.newSquad = () => {
   const start = mondayOf(todayIso()), L = LEVELS.state;
-  draft = { id: crypto.randomUUID(), name:'', level:'state', pool:'25', start, end: addDays(start, 363), meets: [], week: Object.assign({}, L.week), swims: L.swims, peak: L.peak, low: L.low, edits: {}, sessions: {}, isNew: true };
+  draft = { id: crypto.randomUUID(), name:'', level:'state', pool:'25', start, end: addDays(start, 363), meets: [], week: {}, swims: '', v: 2, peak: L.peak, low: L.low, edits: {}, sessions: {}, isNew: true };
   step1();
 };
 act.setup = () => { draft = JSON.parse(JSON.stringify(sq)); step1(); };
@@ -659,7 +917,7 @@ act.cancel = () => draft.isNew ? act.home() : act.year();
 act.to2 = () => {
   const level = $('#q-level').value;
   draft.name = $('#q-name').value.trim(); draft.pool = $('#q-pool').value; draft.start = $('#q-start').value; draft.end = $('#q-end').value;
-  if (level !== draft.level) { const L = LEVELS[level]; Object.assign(draft, { level, week: Object.assign({}, L.week), swims: L.swims, peak: L.peak, low: L.low }); }
+  if (level !== draft.level) { const L = LEVELS[level]; Object.assign(draft, { level, peak: L.peak, low: L.low }); }
   if (!draft.name) return fail('Give the squad a name.');
   if (!draft.start || !draft.end) return fail('Choose both season dates.');
   const days = (toMs(draft.end) - toMs(draft.start)) / DAY;
@@ -688,23 +946,26 @@ act.to3 = () => {
   }
   step3();
 };
-const SHORT = { A1:'Recovery', A2:'Zone 2', EN2:'Threshold', EN3:'VO2 max', SP:'Speed' };
-function step3() {
-  const opt = v => `<option value="">None</option>` + Object.entries(FOCUS).map(([k, f]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${SHORT[k]}</option>`).join('');
-  draw(`${bars(3)}<h1>Typical week</h1><p class="sub">We've suggested a week for this level. Change it to match your pool times.</p>
+function step3(keep) {
+  const opt = v => `<option value="">No session</option>` + Object.entries(FOCUS).map(([k, f]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${f.name}</option>`).join('');
+  draw(`${bars(3)}<h1>Typical week</h1><p class="sub">Choose a focus for each session you run. Leave the rest as they are.</p>
   <div class="card weekgrid"><span></span><b>AM</b><b>PM</b>${DAYS.map((d, i) => `<b>${d}</b>` + ['AM','PM'].map(s => `<select data-slot="${i}${s}" aria-label="${d} ${s}" class="${draft.week[i + s] ? 'on' : ''}">${opt(draft.week[i + s])}</select>`).join('')).join('')}</div>
   <p class="note" id="offered"></p>
-  <label>How many of these does one swimmer usually do?<input type="number" id="q-swims" min="1" max="14" inputmode="numeric" value="${esc(draft.swims)}"></label>
-  ${nav('back2', 'to4')}`);
+  <button class="link" data-a="suggest">Not sure? Fill in a suggested ${LEVELS[draft.level].name.toLowerCase()} week</button>
+  <label style="margin-top:10px">How many of these does one swimmer usually do?<input type="number" id="q-swims" min="1" max="14" inputmode="numeric" value="${esc(draft.swims)}"></label>
+  <h2>What each focus means</h2><dl class="focus">${Object.entries(FOCUS).map(([k, f]) => `<div><dt>${pill(k)}</dt><dd>${f.desc}</dd></div>`).join('')}</dl>
+  ${nav('back2', 'to4')}`, false, keep);
   countSlots();
 }
-const readWeek = () => { draft.week = {}; document.querySelectorAll('[data-slot]').forEach(s => { if (s.value) draft.week[s.dataset.slot] = s.value; }); draft.swims = Math.round(+$('#q-swims').value); };
+act.suggest = () => { readWeek(); if (Object.keys(draft.week).length && !confirm('Replace the week you have so far?')) return; const L = LEVELS[draft.level]; draft.week = Object.assign({}, L.week); draft.swims = L.swims; step3(true); };
+const readWeek = () => { draft.week = {}; document.querySelectorAll('[data-slot]').forEach(s => { if (s.value) draft.week[s.dataset.slot] = s.value; }); const n = $('#q-swims').value; draft.swims = n === '' ? '' : Math.round(+n); };
 const countSlots = () => { $('#offered').textContent = [...document.querySelectorAll('[data-slot]')].filter(s => s.value).length + ' sessions on offer each week.'; };
 document.addEventListener('change', e => { if (e.target.dataset.slot) { e.target.className = e.target.value ? 'on' : ''; countSlots(); } });
 act.back2 = () => { readWeek(); step2(); };
 act.to4 = () => {
   readWeek(); const n = Object.keys(draft.week).length;
-  if (!n) return fail('Add at least one session.');
+  if (!n) return fail('Choose a focus for at least one session.');
+  if (draft.swims === '') return fail('Enter how many sessions one swimmer usually does.');
   if (!(draft.swims >= 1 && draft.swims <= n)) return fail(`Enter a number from 1 to ${n}.`);
   step4();
 };
@@ -769,9 +1030,20 @@ function drawWeek() {
   ${w.focus === 'TEST' ? '<div class="card"><strong>Test week</strong><br><span class="note">Use one of the quality sessions for your test set.</span></div>' : ''}
   ${w.split ? `<div class="tabs"><button class="btn sm" data-a="track" data-v="A" aria-pressed="${!b}">Going to the meet</button><button class="btn sm" data-a="track" data-v="B" aria-pressed="${b}">Not going</button></div>` : ''}
   ${r.list.map(o => { const s = (sq.sessions || {})[o.key];
-    return `<button class="slot ${s && s.done ? 'isdone' : ''}" data-a="session" data-v="${o.key}"><span class="t"><b>${DAYS[o.d]} ${o.s}</b><span>${fmtDate(o.date)}</span></span><span class="m"><b>${pill(s ? s.focus : o.focus)}</b><span>${o.meet ? 'Meet day: ' + esc(o.meet.name) : km(s ? total(s.blocks) : o.target) + (s ? '' : ' target')}${s && s.done ? ' · Done' : s ? ' · Edited' : ''}</span></span><span aria-hidden="true">›</span></button>`; }).join('')}
-  <div class="row" style="margin-top:14px"><button class="btn" data-a="week" data-v="${w.i - 1}" ${w.i ? '' : 'disabled'}>← Previous</button><button class="btn grow" data-a="week" data-v="${w.i + 1}" ${w.i < last ? '' : 'disabled'}>Next →</button></div><button class="btn" style="width:100%;margin-top:10px" data-a="editWeek">Edit this week's plan</button>`);
+    return `<button class="slot ${s && s.done ? 'isdone' : ''}" data-a="session" data-v="${o.key}"><span class="t"><b>${DAYS[o.d]} ${o.s}</b><span>${fmtDate(o.date)}</span></span><span class="m"><b>${pill(s ? s.focus : o.focus)}</b><span>${o.meet ? 'Meet day: ' + esc(o.meet.name) : s && s.blocks.length ? km(total(s.blocks)) + (s.done ? ' · Done' : ' · Planned') : 'Not planned yet · ' + km(o.target) + ' target'}</span></span><span aria-hidden="true">›</span></button>`; }).join('')}
+  <div class="row" style="margin-top:14px"><button class="btn" data-a="week" data-v="${w.i - 1}" ${w.i ? '' : 'disabled'}>← Previous</button><button class="btn grow" data-a="week" data-v="${w.i + 1}" ${w.i < last ? '' : 'disabled'}>Next →</button></div>${r.list.some(blank) ? '<button class="btn main" style="width:100%;margin-top:10px" data-a="fillWeek">Fill the empty sessions for me</button>' : ''}<button class="btn" style="width:100%;margin-top:10px" data-a="editWeek">Edit this week's plan</button>`);
 }
+const blank = o => { const s = (sq.sessions || {})[o.key]; return !o.meet && (!s || !s.blocks.length); };
+// Sets already planned this week, so "Choose for me" gives variety
+const usedThisWeek = () => Object.entries(sq.sessions || {}).filter(([k]) => k.startsWith(week.start)).flatMap(([, s]) => s.blocks.map(b => b.from)).filter(Boolean);
+act.fillWeek = () => {
+  sq.sessions = sq.sessions || {};
+  weekSessions(sq, week, week.split ? track : 'A').list.filter(blank).forEach(o => {
+    const s = sq.sessions[o.key] || { focus: o.focus, notes: '', done: false };
+    s.blocks = fillSession(library(), [], s.focus, o.target, o.easy, usedThisWeek()); sq.sessions[o.key] = s;
+  });
+  store.changed(sq); drawWeek();
+};
 act.editWeek = () => {
   const w = week;
   dlg.innerHTML = `<h1>Edit week ${w.n}</h1>
@@ -794,18 +1066,17 @@ act.saveWeek = () => {
 act.resetWeek = () => { delete sq.edits[week.start]; store.changed(sq); dlg.close(); act.week(week.i); };
 
 // ===== SESSION =====
-const total = bl => bl.reduce((t, b) => t + (+b.volume || 0), 0);
 const KIND = { warmup:'Warm up', main:'Main set', filler:'Extra set', skills:'Skills', custom:'Your own set' };
 act.session = key => {
   slot = weekSessions(sq, week, week.split ? track : 'A').list.find(o => o.key === key);
   const saved = (sq.sessions || {})[key];
-  sess = saved ? JSON.parse(JSON.stringify(saved)) : { focus: slot.focus, blocks: buildSession(slot.focus, slot.target, sq.id + key), notes:'', done:false };
+  sess = saved ? JSON.parse(JSON.stringify(saved)) : { focus: slot.focus, blocks: [], notes:'', done:false };
   drawSession();
 };
 function keep() { sq.sessions = sq.sessions || {}; sq.sessions[slot.key] = JSON.parse(JSON.stringify(sess)); store.changed(sq); }
 function setHTML(lines) {
   let inside = false;
-  return lines.map(l => { const t = l.trim();
+  return (lines || []).map(l => { const t = l.trim();
     if (!t) return ''; if (t === ']') { inside = false; return ''; }
     if (t.startsWith('---')) { const r = t.replace(/^-+/, '').trim(); return '<hr>' + (r ? `<div class="hd">${esc(r)}</div>` : ''); }
     if (t.startsWith('##')) return `<div class="hd">${esc(t.replace(/^#+/, '').trim())}</div>`;
@@ -813,49 +1084,147 @@ function setHTML(lines) {
     return `<div class="${inside ? 'in' : ''}">${esc(t)}</div>`; }).join('');
 }
 function drawSession(stay) {
+  const has = t => sess.blocks.some(b => b.type === t), full = has('warmup') && has('main');
+  const gap = (type, title) => `<section class="card empty"><span class="kind">${title}</span><div class="row" style="margin-top:10px"><button class="btn sm main" data-a="pickFor" data-v="${type}">Choose a set</button><button class="btn sm" data-a="auto" data-v="${type}">Choose for me</button></div></section>`;
+  const card = (b, i) => `<section class="card block"><div class="top"><span class="kind">${KIND[b.type]}</span><span class="note">${(+b.volume || 0).toLocaleString()} m</span></div><h3>${esc(b.name)}</h3><div class="set">${setHTML(b.set)}</div>${b.notes ? `<p class="note">${esc(b.notes)}</p>` : ''}
+    <div class="row" style="margin-top:12px"><button class="btn sm" data-a="edit" data-v="${i}">Edit</button><button class="btn sm" data-a="swap" data-v="${i}">Swap</button>${b.type === 'custom' ? '' : `<button class="btn sm" data-a="again" data-v="${i}">Try another</button>`}<button class="btn sm" data-a="up" data-v="${i}" ${i ? '' : 'disabled'} aria-label="Move up">↑</button><button class="btn sm" data-a="down" data-v="${i}" ${i < sess.blocks.length - 1 ? '' : 'disabled'} aria-label="Move down">↓</button><button class="btn sm danger" data-a="cut" data-v="${i}">Remove</button></div></section>`;
   draw(`<button class="link" data-a="week" data-v="${week.i}">← Week ${week.n}</button><h1>${DAYS[slot.d]} ${slot.s}</h1>
-  <p class="sub">${fmtDate(slot.date, { weekday:'long' })} ${pill(sess.focus)}</p>
-  <p class="note" style="margin-bottom:14px">${km(total(sess.blocks))} built, ${km(slot.target)} target${sess.done ? '. <b style="color:var(--green)">Done</b>' : ''}</p>
-  ${sess.blocks.map((b, i) => `<section class="card block"><div class="top"><span class="kind">${KIND[b.type]}</span><span class="note">${(+b.volume || 0).toLocaleString()} m</span></div><h3>${esc(b.name)}</h3><div class="set">${setHTML(b.set)}</div>${b.notes ? `<p class="note">${esc(b.notes)}</p>` : ''}
-    <div class="row" style="margin-top:12px"><button class="btn sm" data-a="edit" data-v="${i}">Edit</button><button class="btn sm" data-a="swap" data-v="${i}">Swap</button><button class="btn sm" data-a="up" data-v="${i}" ${i ? '' : 'disabled'} aria-label="Move up">↑</button><button class="btn sm" data-a="down" data-v="${i}" ${i < sess.blocks.length - 1 ? '' : 'disabled'} aria-label="Move down">↓</button><button class="btn sm danger" data-a="cut" data-v="${i}">Remove</button></div></section>`).join('')}
-  <button class="btn" data-a="add">Add a set</button>
+  <p class="sub" style="margin-bottom:10px">${fmtDate(slot.date, { weekday:'long' })}. ${km(total(sess.blocks))} planned, ${km(slot.target)} target${sess.done ? '. <b style="color:var(--green)">Done</b>' : ''}</p>
+  <label>Focus<select id="s-focus">${Object.entries(FOCUS).map(([k, f]) => `<option value="${k}" ${k === sess.focus ? 'selected' : ''}>${f.name}</option>`).join('')}</select></label>
+  <p class="note" style="margin:-4px 0 14px">${FOCUS[sess.focus].desc}</p>
+  ${full ? '' : `<button class="btn" style="width:100%;margin-bottom:12px" data-a="fill">${sess.blocks.length ? 'Fill in the rest for me' : 'Fill the whole session for me'}</button>`}
+  ${has('warmup') ? '' : gap('warmup', 'Warm up')}
+  ${has('main') ? sess.blocks.map(card).join('') : sess.blocks.map((b, i) => b.type === 'warmup' ? card(b, i) : '').join('') + gap('main', `${FOCUS[sess.focus].name} main set`) + sess.blocks.map((b, i) => b.type === 'warmup' ? '' : card(b, i)).join('')}
+  ${gap('filler', 'Extra sets, such as kick or pull')}
   <h2>Notes</h2><textarea id="notes" rows="3" aria-label="Session notes" placeholder="How did it go?">${esc(sess.notes)}</textarea>
-  <div class="row" style="margin-top:14px"><button class="btn ${sess.done ? 'done' : 'main'} grow" data-a="done">${sess.done ? 'Done ✓ (tap to undo)' : 'Mark as done'}</button>${(sq.sessions || {})[slot.key] ? '<button class="btn" data-a="reset">Start again</button>' : ''}</div>`, false, stay);
+  <div class="row" style="margin-top:14px">${sess.blocks.length ? `<button class="btn ${sess.done ? 'done' : 'main'} grow" data-a="done">${sess.done ? 'Done ✓ (tap to undo)' : 'Mark as done'}</button>` : ''}${(sq.sessions || {})[slot.key] ? '<button class="btn" data-a="reset">Clear session</button>' : ''}</div>`, false, stay);
   $('#notes').addEventListener('input', e => { sess.notes = e.target.value; keep(); });
+  $('#s-focus').addEventListener('change', e => { sess.focus = e.target.value; after(); });
 }
 const after = () => { keep(); drawSession(true); };
+const used = () => usedThisWeek().concat(sess.blocks.map(b => b.from).filter(Boolean));
+act.fill = () => { sess.blocks = fillSession(library(), sess.blocks, sess.focus, slot.target, slot.easy, used()); after(); if (!sess.blocks.some(b => b.type === 'main')) alert(`There are no ${FOCUS[sess.focus].name} sets showing in your library.`); };
+act.auto = type => {
+  const left = slot.target - total(sess.blocks);
+  const goal = type === 'warmup' ? Math.min(1000, slot.target * 0.35) : type === 'main' ? Math.max(300, left - 400) : Math.max(200, Math.min(left, 700));
+  const b = chooseSet(library(), type, { focus: sess.focus, easy: slot.easy, goal, used: used() });
+  if (!b) return alert(type === 'main' ? `There are no ${FOCUS[sess.focus].name} sets showing in your library.` : 'There are no sets of that type showing in your library.');
+  addInOrder(sess.blocks, b); after();
+};
+act.again = i => { const old = sess.blocks[+i], b = chooseSet(library(), old.type, { focus: sess.focus, easy: slot.easy, used: used() }); if (b) sess.blocks[+i] = b; after(); };
 act.up = i => { i = +i; sess.blocks.splice(i - 1, 0, sess.blocks.splice(i, 1)[0]); after(); };
 act.down = i => { i = +i; sess.blocks.splice(i + 1, 0, sess.blocks.splice(i, 1)[0]); after(); };
 act.cut = i => { sess.blocks.splice(+i, 1); after(); };
 act.done = () => { sess.done = !sess.done; after(); };
-act.reset = () => { if (!confirm('Go back to the suggested session? Your changes and notes for it will be lost.')) return; delete sq.sessions[slot.key]; store.changed(sq); act.session(slot.key); };
+act.reset = () => { if (!confirm('Clear this session, including its notes?')) return; delete sq.sessions[slot.key]; store.changed(sq); act.session(slot.key); };
+
+// ===== SET FORM (session sets and library sets) =====
+const focusPick = f => `<label id="f-wrap">Focus<select id="b-focus">${Object.entries(FOCUS).map(([k, x]) => `<option value="${k}" ${k === f ? 'selected' : ''}>${x.name}</option>`).join('')}</select></label>`;
+const setFields = b => `<label>Name<input id="b-name" maxlength="80" value="${esc(b.name)}"></label><label>Distance (m)<input type="number" id="b-vol" min="0" max="20000" step="25" inputmode="numeric" value="${+b.volume || ''}"></label>
+  <label>The set, one line each<textarea id="b-set" rows="8" placeholder="8x25 max @ 2:00&#10;100 easy">${esc((b.set || []).join('\n'))}</textarea></label><label>Coaching notes<textarea id="b-notes" rows="2">${esc(b.notes)}</textarea></label>`;
+const readSet = () => ({ name: $('#b-name').value.trim(), volume: Math.max(0, Math.round(+$('#b-vol').value || 0)), set: $('#b-set').value.split('\n').filter(l => l.trim()), notes: $('#b-notes').value.trim() });
 act.edit = i => {
   const b = sess.blocks[+i];
-  dlg.innerHTML = `<h1>Edit set</h1><label>Name<input id="b-name" maxlength="80" value="${esc(b.name)}"></label><label>Distance (m)<input type="number" id="b-vol" min="0" max="20000" step="25" inputmode="numeric" value="${+b.volume || 0}"></label>
-  <label>The set, one line each<textarea id="b-set" rows="10">${esc(b.set.join('\n'))}</textarea></label><label>Coaching notes<textarea id="b-notes" rows="2">${esc(b.notes)}</textarea></label>
+  dlg.innerHTML = `<h1>Edit set</h1>${setFields(b)}<label class="check"><input type="checkbox" id="b-lib">Also save this to my library</label><p class="err" id="err" role="alert"></p>
   <div class="row"><button class="btn" data-a="closeDlg">Cancel</button><button class="btn main grow" data-a="saveBlock" data-v="${i}">Save</button></div>`;
-  dlg.showModal();
+  if (!dlg.open) dlg.showModal();
 };
-act.saveBlock = i => { const b = sess.blocks[+i]; b.name = $('#b-name').value.trim() || 'Set'; b.volume = Math.max(0, Math.round(+$('#b-vol').value || 0)); b.set = $('#b-set').value.split('\n'); b.notes = $('#b-notes').value.trim(); dlg.close(); after(); };
-let pickAt = null, pickType = 'main', pickFocus = '';
-act.swap = i => { pickAt = +i; pickType = LIBRARY[sess.blocks[+i].type] ? sess.blocks[+i].type : 'main'; pickFocus = pickType === 'main' ? sess.focus : ''; picker(); dlg.showModal(); };
-act.add = () => { pickAt = null; pickType = 'filler'; pickFocus = ''; picker(); dlg.showModal(); };
-act.pickType = t => { pickType = t; pickFocus = ''; picker(); };
+act.saveBlock = i => {
+  const b = sess.blocks[+i], n = readSet();
+  if (!n.name) return fail('Give the set a name.');
+  Object.assign(b, n);
+  if ($('#b-lib').checked) {
+    const x = Object.assign({ id: crypto.randomUUID(), type: b.type === 'custom' ? 'main' : b.type }, n);
+    if (x.type === 'main') { x.focus = sess.focus; if (x.focus === 'AER') x.kind = 'steady'; }
+    store.lib.custom.unshift(x); b.type = x.type; b.from = x.id; store.libChanged();
+  }
+  dlg.close(); after();
+};
+
+// ===== CHOOSING A SET =====
+let pickAt = null, pickType = 'main', pickFocus = '', pickText = '';
+const openPicker = () => { pickText = ''; picker(); dlg.showModal(); };
+act.pickFor = type => { pickAt = null; pickType = type; pickFocus = type === 'main' ? sess.focus : ''; openPicker(); };
+act.swap = i => { pickAt = +i; pickType = sess.blocks[+i].type === 'custom' ? 'main' : sess.blocks[+i].type; pickFocus = pickType === 'main' ? sess.focus : ''; openPicker(); };
+act.pickType = t => { pickType = t; pickFocus = t === 'main' ? sess.focus : ''; picker(); };
 act.pickFocus = f => { pickFocus = pickFocus === f ? '' : f; picker(); };
+const typeTabs = (cur, a) => `<div class="tabs" style="flex-wrap:wrap">${['warmup','main','filler','skills'].map(t => `<button class="btn sm" data-a="${a}" data-v="${t}" aria-pressed="${t === cur}">${KIND[t]}</button>`).join('')}</div>`;
+const focusTabs = (cur, a) => `<div class="tabs" style="flex-wrap:wrap">${Object.keys(FOCUS).map(f => `<button class="btn sm" data-a="${a}" data-v="${f}" aria-pressed="${f === cur}">${FOCUS[f].name}</button>`).join('')}</div>`;
+const match = (x, t) => !t || (x.name + ' ' + x.notes + ' ' + (x.set || []).join(' ')).toLowerCase().includes(t.toLowerCase());
+const kindNote = x => x.kind ? AER_KIND[x.kind] + '. ' : '';
 function picker() {
-  const list = LIBRARY[pickType].map((b, i) => ({ b, i })).filter(x => !pickFocus || FOCUS[pickFocus].match.test(x.b.energy));
-  dlg.innerHTML = `<h1>${pickAt === null ? 'Add a set' : 'Swap this set'}</h1>
-  <div class="tabs" style="flex-wrap:wrap">${['warmup','main','filler','skills'].map(t => `<button class="btn sm" data-a="pickType" data-v="${t}" aria-pressed="${t === pickType}">${KIND[t]}</button>`).join('')}</div>
-  ${pickType === 'main' ? `<div class="row">${Object.keys(FOCUS).map(f => `<button class="btn sm" data-a="pickFocus" data-v="${f}" style="${f === pickFocus ? 'border-color:var(--amber);color:var(--amber)' : ''}" aria-pressed="${f === pickFocus}">${FOCUS[f].name}</button>`).join('')}</div>` : ''}
-  <button class="pick" data-a="choose" data-v="own"><b>Write your own</b></button>
-  ${list.map(x => `<button class="pick" data-a="choose" data-v="${x.i}"><span><b>${esc(x.b.name)}</b><br><span class="note">${esc(x.b.notes || '')}</span></span><span class="note" style="white-space:nowrap">${esc(x.b.volume)}</span></button>`).join('')}
+  dlg.innerHTML = `<h1>${pickAt === null ? 'Choose a set' : 'Swap this set'}</h1>${typeTabs(pickType, 'pickType')}${pickType === 'main' ? focusTabs(pickFocus, 'pickFocus') : ''}
+  <input id="p-text" type="search" placeholder="Search sets" aria-label="Search sets" value="${esc(pickText)}">
+  <button class="pick" data-a="choose" data-v="own"><b>Write your own</b></button><div id="p-list"></div>
   <div class="row" style="margin-top:14px"><button class="btn grow" data-a="closeDlg">Close</button></div>`;
+  const list = () => { const l = library().filter(x => !x.hidden && x.type === pickType && (!pickFocus || x.focus === pickFocus) && match(x, pickText));
+    $('#p-list').innerHTML = l.map(x => `<button class="pick" data-a="choose" data-v="${esc(x.id)}"><span><b>${esc(x.name)}</b>${x.own ? ' <span class="note">(yours)</span>' : ''}<br><span class="note">${kindNote(x)}${esc(x.notes || (x.set || []).join(', '))}</span></span><span class="note" style="white-space:nowrap">${(+x.volume || 0).toLocaleString()} m</span></button>`).join('') || '<p class="note" style="margin-top:12px">No sets match.</p>'; };
+  $('#p-text').addEventListener('input', e => { pickText = e.target.value; list(); }); list();
 }
 act.choose = v => {
-  const own = v === 'own', b = own ? { type:'custom', name:'My set', volume:0, energy:'', notes:'', set:[] } : copyBlock(LIBRARY[pickType][+v], pickType);
-  if (pickAt === null) { sess.blocks.push(b); pickAt = sess.blocks.length - 1; } else sess.blocks[pickAt] = b;
-  dlg.close(); after(); if (own) act.edit(pickAt);
+  const own = v === 'own', b = own ? { type: pickType, name: '', volume: 0, notes: '', set: [] } : toBlock(library().find(x => x.id === v));
+  if (own) return writeOwn(b);
+  if (pickAt === null) addInOrder(sess.blocks, b); else sess.blocks[pickAt] = b;
+  dlg.close(); after();
 };
+function writeOwn(b) {
+  dlg.innerHTML = `<h1>Write your own</h1>${setFields(b)}<label class="check"><input type="checkbox" id="b-lib" checked>Save this to my library</label><p class="err" id="err" role="alert"></p>
+  <div class="row"><button class="btn" data-a="closeDlg">Cancel</button><button class="btn main grow" data-a="addOwn">Add to session</button></div>`;
+}
+act.addOwn = () => {
+  const n = readSet(); if (!n.name) return fail('Give the set a name.');
+  const b = Object.assign({ type: pickType }, n);
+  if ($('#b-lib').checked) {
+    const x = Object.assign({ id: crypto.randomUUID() }, b);
+    if (x.type === 'main') { x.focus = pickFocus || sess.focus; if (x.focus === 'AER') x.kind = 'steady'; }
+    store.lib.custom.unshift(x); b.from = x.id; store.libChanged();
+  }
+  if (pickAt === null) addInOrder(sess.blocks, b); else sess.blocks[pickAt] = b;
+  dlg.close(); after();
+};
+
+// ===== LIBRARY =====
+let libType = 'main', libFocus = 'AER', libText = '', libHidden = false;
+act.lib = () => { libText = ''; libHidden = false; drawLib(); };
+act.libType = t => { libType = t; libHidden = false; drawLib(true); };
+act.libFocus = f => { libFocus = libFocus === f ? '' : f; drawLib(true); };
+act.libHidden = () => { libHidden = !libHidden; drawLib(true); };
+function drawLib(stay) {
+  const all = library(), hid = all.filter(x => x.hidden).length;
+  if (!hid) libHidden = false;
+  draw(`<button class="link" data-a="home">← All squads</button><h1>Set library</h1><p class="sub">${all.length - hid} sets, shared by all your squads. Hidden sets are never picked.</p>
+  <div class="row"><button class="btn main" data-a="newSet">Add a set</button>${hid ? `<button class="btn" data-a="libHidden" aria-pressed="${libHidden}">${libHidden ? 'Back to library' : `Hidden sets (${hid})`}</button>` : ''}</div>
+  ${libHidden ? '' : typeTabs(libType, 'libType') + (libType === 'main' ? focusTabs(libFocus, 'libFocus') + (libFocus ? `<p class="note" style="margin-bottom:12px">${FOCUS[libFocus].desc}</p>` : '') : '')}
+  <input id="l-text" type="search" placeholder="Search sets" aria-label="Search sets" value="${esc(libText)}" style="margin-bottom:12px"><div id="l-list"></div>`, false, stay);
+  const list = () => { const l = all.filter(x => x.hidden === libHidden && (libHidden || (x.type === libType && (x.type !== 'main' || !libFocus || x.focus === libFocus))) && match(x, libText));
+    $('#l-list').innerHTML = l.map(x => `<details class="card"><summary><span><b>${esc(x.name)}</b><span class="note">${x.own ? 'Yours. ' : ''}${x.type === 'main' ? FOCUS[x.focus].name + '. ' : libHidden ? KIND[x.type] + '. ' : ''}${kindNote(x)}</span></span><span class="note" style="white-space:nowrap">${(+x.volume || 0).toLocaleString()} m</span></summary>
+      <div class="set">${setHTML(x.set)}</div>${x.notes ? `<p class="note">${esc(x.notes)}</p>` : ''}
+      <div class="row" style="margin-top:12px"><button class="btn sm" data-a="editSet" data-v="${esc(x.id)}">Edit</button><button class="btn sm" data-a="hideSet" data-v="${esc(x.id)}">${x.hidden ? 'Show again' : 'Hide'}</button>${x.own ? `<button class="btn sm danger" data-a="delSet" data-v="${esc(x.id)}">Delete</button>` : ''}</div></details>`).join('') || '<p class="note">No sets here yet.</p>'; };
+  $('#l-text').addEventListener('input', e => { libText = e.target.value; list(); }); list();
+}
+let setId = null;
+function setForm(x, title) {
+  dlg.innerHTML = `<h1>${title}</h1><label>Type<select id="b-type">${['warmup','main','filler','skills'].map(t => `<option value="${t}" ${t === x.type ? 'selected' : ''}>${KIND[t]}</option>`).join('')}</select></label>${focusPick(x.focus)}
+  ${setFields(x)}<p class="err" id="err" role="alert"></p><div class="row"><button class="btn" data-a="closeDlg">Cancel</button><button class="btn main grow" data-a="saveSet">Save</button></div>`;
+  const show = () => { $('#f-wrap').hidden = $('#b-type').value !== 'main'; }; $('#b-type').addEventListener('change', show); show();
+  dlg.showModal();
+}
+act.newSet = () => { setId = null; setForm({ type: libType, focus: libFocus || 'AER', name: '', volume: 0, set: [], notes: '' }, 'Add a set'); };
+act.editSet = id => { setId = id; setForm(library().find(x => x.id === id), 'Edit set'); };
+act.saveSet = () => {
+  const n = readSet(), L = store.lib; n.type = $('#b-type').value;
+  if (!n.name) return fail('Give the set a name.');
+  if (!n.set.length) return fail('Write at least one line for the set.');
+  const old = setId ? library().find(x => x.id === setId) : null;
+  if (n.type === 'main') { n.focus = $('#b-focus').value; if (n.focus === 'AER') n.kind = old && old.kind || 'steady'; }
+  if (old && !old.own) L.moved[setId] = Object.assign({ kind: null, focus: null }, n);
+  else if (old) { const k = L.custom.findIndex(x => x.id === setId); L.custom[k] = Object.assign({ id: setId }, n); }
+  else L.custom.unshift(Object.assign({ id: crypto.randomUUID() }, n));
+  libType = n.type; if (n.focus) libFocus = n.focus;
+  store.libChanged(); dlg.close(); drawLib(true);
+};
+act.hideSet = id => { const h = store.lib.hidden; if (h.includes(id)) store.lib.hidden = h.filter(x => x !== id); else h.push(id); store.libChanged(); drawLib(true); };
+act.delSet = id => { if (!confirm('Delete this set from your library? Sessions already using it keep their copy.')) return; store.lib.custom = store.lib.custom.filter(x => x.id !== id); store.lib.hidden = store.lib.hidden.filter(x => x !== id); store.libChanged(); drawLib(true); };
 
 // ===== START =====
 (async () => {
