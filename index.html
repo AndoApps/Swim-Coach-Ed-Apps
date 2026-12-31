@@ -776,7 +776,7 @@ body {
       <div style="width:52px;height:52px;background:linear-gradient(135deg,#ffb400,#ff6b00);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">⚡</div>
       <div style="flex:1;">
         <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;background:linear-gradient(90deg,#ffb400,#ff6b00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">SSA — Swim Set Architect</div>
-        <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--silver2);letter-spacing:1px;margin-top:2px;">Advanced AI session architecture · Elite tier</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--silver2);letter-spacing:1px;margin-top:2px;">Yearly plans and sessions for your squads · Elite</div>
       </div>
       <div id="eliteChevron" style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:1px;color:var(--silver);">🔒 ELITE</div>
     </div>
@@ -1346,7 +1346,8 @@ function onAuthSuccess() {
   if (tier === 'elite') {
     const eliteTile = document.getElementById('modeTileElite');
     eliteTile.style.opacity = '1';
-    eliteTile.onclick = () => selectMode('elite');
+    eliteTile.onclick = () => { window.location.href = '/ssa.html'; };
+    document.getElementById('eliteChevron').textContent = 'OPEN ›';
   }
 
   closeModal('authModal');
@@ -1396,9 +1397,9 @@ function showUpsell(type, lockedMode) {
       <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#ffb400;margin-bottom:10px;">WHAT YOU GET WITH ELITE</div>
       <div style="font-size:13px;color:var(--silver2);line-height:2;">
         ✓ Everything in Pro+<br>
-        ✓ SSA — Swim Set Architect (advanced AI)<br>
-        ✓ AI-generated session programming<br>
-        ✓ Periodisation and training load tools
+        ✓ SSA — Swim Set Architect<br>
+        ✓ A yearly plan built around your meets, for up to 3 squads<br>
+        ✓ Every session planned, ready to edit
       </div>`;
     options.innerHTML = `
       <a href="https://buy.stripe.com/28E00k2zR33fcDc29a0co00" target="_blank" class="btn btn-full" style="display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#ffb400,#ff6b00);color:var(--white);border:none;padding:14px;">UPGRADE TO ELITE — $20/mo</a>
@@ -1546,6 +1547,7 @@ function signOut() {
   const eliteTile = document.getElementById('modeTileElite');
   eliteTile.style.opacity = '0.5';
   eliteTile.onclick = () => showUpsell('elite');
+  document.getElementById('eliteChevron').textContent = '🔒 ELITE';
   showScreen('mode');
 }
 
